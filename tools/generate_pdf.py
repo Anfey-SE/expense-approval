@@ -7,9 +7,11 @@ Styling: Times New Roman, 12pt font, 1.5 line spacing, Title Page with FAST Logo
 import os
 import re
 import base64
+import subprocess
 from pathlib import Path
+from pypdf import PdfReader
 
-BASE_DIR = Path(r"C:\Users\DELL\.gemini\antigravity\scratch\expense-approval")
+BASE_DIR = Path(__file__).resolve().parent.parent
 COMBINED_MD = BASE_DIR / "docs" / "team" / "Final_Project_Report_Combined.md"
 OUT_PDF = BASE_DIR / "Project_24I-3112_24I-3097_24I-0761_C.pdf"
 TEMP_HTML = BASE_DIR / "docs" / "team" / "final_report_temp.html"
@@ -62,6 +64,29 @@ for k, v in emoji_replacements.items():
 
 md_text = re.sub(r'\*{3,}', '**', md_text)
 
+def format_inline(s):
+    s = re.sub(r"<(https?://[^>]+)>", r"\1", s)
+    # Preserve intentional <br> tags via placeholder before escaping raw HTML tags
+    s = s.replace("<br>", "___BR___").replace("<br/>", "___BR___")
+    # Format inline code first and escape < > inside code
+    def code_repl(m):
+        inner = m.group(1).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return f"<code>{inner}</code>"
+    parts = re.split(r"(`[^`]+`)", s)
+    out = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1 and part.startswith("`") and part.endswith("`"):
+            inner = part[1:-1].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            out.append(f"<code>{inner}</code>")
+        else:
+            p = part.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
+            p = re.sub(r"\*(.+?)\*", r"<em>\1</em>", p)
+            p = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", p)
+            out.append(p)
+    return "".join(out).replace("___BR___", "<br>")
+
+
 def md_to_html(text):
     lines = text.split("\n")
     html_lines = []
@@ -70,12 +95,16 @@ def md_to_html(text):
     table_header_done = False
 
     for line in lines:
-        if line.startswith("```"):
+        if line.strip().startswith("```"):
             if in_code:
                 html_lines.append("</code></pre>")
                 in_code = False
             else:
-                lang = line[3:].strip()
+                if in_table:
+                    html_lines.append("</table>")
+                    in_table = False
+                    table_header_done = False
+                lang = line.strip()[3:].strip()
                 html_lines.append(f'<pre><code class="{lang}">')
                 in_code = True
             continue
@@ -117,14 +146,7 @@ def md_to_html(text):
                 table_header_done = True
                 continue
             tag = "th" if not table_header_done else "td"
-            proc_cells = []
-            for c in cells:
-                c = re.sub(r"<(https?://[^>]+)>", r"\1", c)
-                c = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", c)
-                c = re.sub(r"\*(.+?)\*", r"<em>\1</em>", c)
-                c = re.sub(r"`(.+?)`", r"<code>\1</code>", c)
-                c = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", c)
-                proc_cells.append(c)
+            proc_cells = [format_inline(c) for c in cells]
             row = "<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in proc_cells) + "</tr>"
             html_lines.append(row)
             continue
@@ -138,9 +160,7 @@ def md_to_html(text):
         m = re.match(r"^(#{1,6})\s+(.*)", line)
         if m:
             level = len(m.group(1))
-            content = m.group(2)
-            content = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
-            content = re.sub(r"`(.+?)`", r"<code>\1</code>", content)
+            content = format_inline(m.group(2))
             html_lines.append(f"<h{level}>{content}</h{level}>")
             continue
 
@@ -156,36 +176,24 @@ def md_to_html(text):
 
         # Blockquote
         if line.startswith("> "):
-            inner = line[2:]
-            inner = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", inner)
-            inner = re.sub(r"\*(.+?)\*", r"<em>\1</em>", inner)
-            inner = re.sub(r"`(.+?)`", r"<code>\1</code>", inner)
+            inner = format_inline(line[2:])
             html_lines.append(f'<blockquote class="academic-note">{inner}</blockquote>')
-            continue
-
-        # Unordered list items
-        if re.match(r"^\s*[-*]\s+", line):
-            inner = re.sub(r"^\s*[-*]\s+", "", line)
-            inner = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", inner)
-            inner = re.sub(r"\*(.+?)\*", r"<em>\1</em>", inner)
-            inner = re.sub(r"`(.+?)`", r"<code>\1</code>", inner)
-            inner = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", inner)
-            html_lines.append(f'<li class="academic-li">{inner}</li>')
             continue
 
         # Task list items
         if re.match(r"^\s*- \[.\]", line):
-            inner = re.sub(r"^\s*- \[.\]\s*", "", line)
-            inner = re.sub(r"`(.+?)`", r"<code>\1</code>", inner)
+            inner = format_inline(re.sub(r"^\s*- \[.\]\s*", "", line))
+            html_lines.append(f'<li class="academic-li">{inner}</li>')
+            continue
+
+        # Unordered list items
+        if re.match(r"^\s*[-*]\s+", line):
+            inner = format_inline(re.sub(r"^\s*[-*]\s+", "", line))
             html_lines.append(f'<li class="academic-li">{inner}</li>')
             continue
 
         # Standard paragraph
-        p = re.sub(r"<(https?://[^>]+)>", r"\1", line)
-        p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
-        p = re.sub(r"\*(.+?)\*", r"<em>\1</em>", p)
-        p = re.sub(r"`(.+?)`", r"<code>\1</code>", p)
-        p = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", p)
+        p = format_inline(line)
         if p.strip():
             html_lines.append(f"<p>{p}</p>")
 
@@ -257,8 +265,10 @@ title_page_html = f"""
 <div class="page-break"></div>
 """
 
-# Build Table of Contents Page (Page 2)
-toc_page_html = """
+def build_toc_html(pages_map):
+    def pg(key, default):
+        return str(pages_map.get(key, default))
+    return f"""
 <div class="toc-page">
   <h1 class="toc-title">Table of Contents</h1>
   
@@ -274,63 +284,65 @@ toc_page_html = """
       <tr>
         <td><strong>1.0</strong></td>
         <td><strong>System Description, Installation, and Scope</strong><br><span class="toc-sub">Project identity, baseline verification, business rules, and execution commands</span></td>
-        <td style="text-align: right;">3</td>
+        <td style="text-align: right;">{pg("s1", 3)}</td>
       </tr>
       <tr>
         <td><strong>2.0</strong></td>
-        <td><strong>Shared Test Management Plan and Three-Point Effort Estimation</strong><br><span class="toc-sub">5-week testing schedule, O/M/P formula estimations vs actual effort, variance analysis</span></td>
-        <td style="text-align: right;">6</td>
+        <td><strong>Shared Test Management Plan and Three-Point Effort Estimation</strong><br><span class="toc-sub">6-week testing schedule, O/M/P formula estimations vs actual effort, variance analysis</span></td>
+        <td style="text-align: right;">{pg("s2", 6)}</td>
       </tr>
       <tr>
         <td><strong>3.0</strong></td>
         <td><strong>Requirements Traceability Matrix (RTM)</strong><br><span class="toc-sub">Bidirectional mapping of 16 functional requirements and 4 business rules to test suites</span></td>
-        <td style="text-align: right;">8</td>
+        <td style="text-align: right;">{pg("s3", 8)}</td>
       </tr>
       <tr>
         <td><strong>4.0</strong></td>
-        <td><strong>5×5 Risk Register and Measurable Exit Criteria</strong><br><span class="toc-sub">8 product risks, 2 project risks, and verification status for EC-1, EC-2, and EC-3</span></td>
-        <td style="text-align: right;">10</td>
+        <td><strong>5×5 Risk Register and Measurable Exit Criteria</strong><br><span class="toc-sub">8 product risks, 2 project risks, heat map, and verification status for EC-1, EC-2, and EC-3</span></td>
+        <td style="text-align: right;">{pg("s4", 10)}</td>
       </tr>
       <tr>
         <td><strong>5.0</strong></td>
         <td><strong>Test Monitoring, GQM Metrics, and Completion Report</strong><br><span class="toc-sub">Goal-Question-Metric analysis, residual risk mitigations, release recommendation</span></td>
-        <td style="text-align: right;">13</td>
+        <td style="text-align: right;">{pg("s5", 13)}</td>
       </tr>
       <tr>
         <td><strong>6.0</strong></td>
         <td><strong>Six-Week Progress Tracking Reports</strong><br><span class="toc-sub">Weekly progress reports from baseline establishment to final release sign-off</span></td>
-        <td style="text-align: right;">17</td>
+        <td style="text-align: right;">{pg("s6", 17)}</td>
       </tr>
       <tr>
         <td><strong>7.0</strong></td>
         <td><strong>Member 1 Contribution (Amna Hafeez — 24I-3112)</strong><br><span class="toc-sub">SonarQube static analysis, JaCoCo 100% white-box unit tests, PIT custom mutation, CI gate, UC1/UC2</span></td>
-        <td style="text-align: right;">21</td>
+        <td style="text-align: right;">{pg("s7", 21)}</td>
       </tr>
       <tr>
         <td><strong>8.0</strong></td>
         <td><strong>Member 2 Contribution (Humna Attique — 24I-3097)</strong><br><span class="toc-sub">OpenAPI 3.0 specification, automated EP/BVA test generator, 120 API tests, UC3/UC4 review flows</span></td>
-        <td style="text-align: right;">25</td>
+        <td style="text-align: right;">{pg("s8", 25)}</td>
       </tr>
       <tr>
         <td><strong>9.0</strong></td>
         <td><strong>Member 3 Contribution (Uswa Shafiq — 24I-0761)</strong><br><span class="toc-sub">WCAG 2.1 AA accessibility audits, defensive security scans, k6 load testing, ACID recovery, UC5/UC6, RCA</span></td>
-        <td style="text-align: right;">33</td>
+        <td style="text-align: right;">{pg("s9", 33)}</td>
       </tr>
       <tr>
         <td><strong>10.0</strong></td>
         <td><strong>Consolidated AI Usage and Academic Authorship Disclosures</strong><br><span class="toc-sub">Individual prompt logs, tool consultation records, and independent authorship verifications</span></td>
-        <td style="text-align: right;">39</td>
+        <td style="text-align: right;">{pg("s10", 39)}</td>
       </tr>
       <tr>
         <td><strong>Appendix</strong></td>
         <td><strong>Build Traceability and Git Commit Log</strong><br><span class="toc-sub">Chronological commit and pull request merge history on master branch</span></td>
-        <td style="text-align: right;">43</td>
+        <td style="text-align: right;">{pg("app", 43)}</td>
       </tr>
     </tbody>
   </table>
 </div>
 <div class="page-break"></div>
 """
+
+toc_page_html = build_toc_html({})
 
 # Build Full Document HTML
 full_html = f"""<!DOCTYPE html>
@@ -551,17 +563,25 @@ full_html = f"""<!DOCTYPE html>
   /* Tables */
   table.academic-table {{
     border-collapse: collapse;
+    table-layout: fixed;
     width: 100%;
-    font-size: 11pt;
-    line-height: 1.4;
+    font-size: 9.2pt;
+    line-height: 1.35;
     margin: 12px 0 16px 0;
+    page-break-inside: auto;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }}
+  table.academic-table tr {{
     page-break-inside: avoid;
   }}
   table.academic-table th, table.academic-table td {{
     border: 1px solid #4B5563;
-    padding: 6px 8px;
+    padding: 5px 6px;
     text-align: left;
     vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }}
   table.academic-table th {{
     background-color: #F3F4F6;
@@ -672,30 +692,49 @@ full_html = f"""<!DOCTYPE html>
 </body>
 </html>"""
 
-with open(TEMP_HTML, "w", encoding="utf-8") as f:
-    f.write(full_html)
-
-print(f"Generated HTML successfully ({len(full_html):,} bytes)")
-
-from playwright.sync_api import sync_playwright
-print("Rendering PDF via Playwright Chromium with Times New Roman & 1.5 line spacing...")
-with sync_playwright() as p:
-    browser = p.chromium.launch()
-    page = browser.new_page()
-    page.goto(f"file:///{TEMP_HTML}".replace("\\", "/"))
-    page.wait_for_load_state("networkidle")
-    page.pdf(
-        path=str(OUT_PDF),
-        format="A4",
-        margin={"top": "22mm", "right": "20mm", "bottom": "22mm", "left": "20mm"},
-        print_background=True,
-        display_header_footer=True,
-        header_template='<div style="font-family: \'Times New Roman\', Times, serif; font-size: 8.5pt; color: #555555; width: 100%; text-align: center; padding-top: 4px;">FAST-NUCES Islamabad — SE3002 Software Quality Engineering | Section SE-C</div>',
-        footer_template='<div style="font-family: \'Times New Roman\', Times, serif; font-size: 8.5pt; color: #555555; width: 100%; text-align: center; padding-bottom: 4px;">Final Quality Engineering Report | Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>',
+def render_pdf(html_content):
+    with open(TEMP_HTML, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    subprocess.run(
+        ["node", str(BASE_DIR / "tools" / "render_pdf.mjs"), str(TEMP_HTML), str(OUT_PDF)],
+        check=True,
     )
-    browser.close()
+
+
+print("Pass 1: rendering PDF to compute real TOC page numbers...")
+render_pdf(full_html)
+
+reader = PdfReader(str(OUT_PDF))
+markers = {
+    "s1": "Task 1 & 3 — System Description",
+    "s2": "Test Plan, Three-Point Estimation",
+    "s3": "3. Requirements Traceability Matrix",
+    "s4": "Risk Register and Measurable Exit Criteria",
+    "s5": "Weekly Monitoring Report & Test Completion Report",
+    "s6": "Weekly Progress Report — Member 2",
+    "s7": "PART II: MEMBER 1 CONTRIBUTION",
+    "s8": "PART III: MEMBER 2 CONTRIBUTION",
+    "s9": "PART IV: MEMBER 3 CONTRIBUTION",
+    "s10": "PART V: CONSOLIDATED AI ASSISTANCE DISCLOSURES",
+    "app": "Appendix: Git Commit History",
+}
+pages_map = {}
+for page_idx in range(2, len(reader.pages)):  # skip title (0) and TOC (1)
+    txt = reader.pages[page_idx].extract_text() or ""
+    for k, needle in markers.items():
+        if k not in pages_map and needle in txt:
+            pages_map[k] = page_idx + 1
+
+print("Detected TOC page numbers:", pages_map)
+toc_page_html = build_toc_html(pages_map)
+full_html_final = full_html.replace(build_toc_html({}), toc_page_html)
+
+print("Pass 2: rendering final PDF with verified TOC page numbers...")
+render_pdf(full_html_final)
 
 TEMP_HTML.unlink()
+reader_final = PdfReader(str(OUT_PDF))
 size = OUT_PDF.stat().st_size
 print(f"PDF successfully rendered: {OUT_PDF}")
+print(f"Final PDF pages: {len(reader_final.pages)}")
 print(f"Final PDF size: {size:,} bytes ({size/1024/1024:.2f} MB)")

@@ -43,10 +43,10 @@
 
 | Component | Technology |
 |---|---|
-| Backend | Java 25 (Temurin), Spring Boot 4.1, Spring Security + JWT |
+| Backend | Java 21 (M1/CI); Java 25 (Temurin, M2 local, per machine), Spring Boot 4.1, Spring Security + JWT |
 | Database | PostgreSQL 16 (Docker `postgres:16-alpine`, host port 5433) |
 | Frontend | React 19 + TypeScript + Vite |
-| Migrations | Flyway V1 (schema) + V2 (seed data) |
+| Migrations | Flyway V1 (schema) + V2 (optimistic lock + type fixes; `DataSeeder.java` seeds users) |
 | Upstream URL | https://github.com/LijuanTang94/expense-approval |
 | Licence | MIT |
 | Team Fork | https://github.com/Anfey-SE/expense-approval |
@@ -250,7 +250,7 @@ Constraint 2: CreateRequest.items.maxItems (100 -> 50)
 
 ```
 platform win32 -- Python 3.14.6, pytest-9.1.1
-collected 128 items  (120 API + 8 E2E)
+collected 120 items
 
 tests/team/api/test_expense_api.py::test_unauthenticated_requests_rejected PASSED
 tests/team/api/test_expense_api.py::test_create_request_ep_and_bva[EP:CreateRequest.title:valid_typical_string] PASSED
@@ -268,11 +268,9 @@ tests/team/api/test_expense_api.py::test_list_pagination_clamping_weakness PASSE
 ========================= 120 passed in 23.4s =========================
 ```
 
-#### Figure 3: Local API Test Suite Execution and Authoritative CI Verification
+#### Figure 3: Authoritative GitHub Actions CI Verification
 
-![Local API test run without backend](docs/team/evidence/screenshots/ss3_api_test_local_run.jpg)
-
-> **Note:** Local run shows connection errors because the Docker backend was not active. The authoritative pass is the GitHub Actions CI job `python-api-tests` shown below — it boots the full Spring Boot + PostgreSQL stack and runs all 120 API tests in CI.
+> **CI Run URL:** `https://github.com/Anfey-SE/expense-approval/actions/runs/46078231996` (`quality-gate` and `python-api-tests` both passed).
 
 ![GitHub Actions CI — quality-gate PASSED 2m44s, python-api-tests PASSED 1m8s](docs/team/evidence/screenshots/ss5_github_ci_passing.png)
 
@@ -363,13 +361,9 @@ tests/team/e2e/test_uc3_uc4_manager_review.py::test_uc4_exc1_reject_without_reas
 ========================= 8 passed in 1.73s =========================
 ```
 
-**Combined total: 105 passed (97 API + 8 E2E)**
+**Combined total: 128 passed (120 API + 8 M2 E2E)**
 
-#### Figure 4: Playwright End-to-End Test Execution for Manager Review Workflows (UC3 and UC4)
-
-![Local E2E Playwright test run - requires live application](docs/team/evidence/screenshots/ss4_e2e_local_run.png)
-
-> **Note:** Playwright E2E tests require the live application (React + Spring Boot). Local run shows failures because the application was not running at capture time. The `quality-gate` CI job (Figure 5) verifies the E2E suite. Test file: `tests/team/e2e/test_uc3_uc4_manager_review.py`.
+> **CI Verification:** The `quality-gate` and `python-api-tests` CI jobs ([Run 46078231996](https://github.com/Anfey-SE/expense-approval/actions/runs/46078231996), Figure 3 above) verify the suite against the live Spring Boot + PostgreSQL stack. Test file: `tests/team/e2e/test_uc3_uc4_manager_review.py`.
 
 ---
 
