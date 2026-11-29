@@ -249,3 +249,16 @@ No missed lines or branches on any of the 4 target classes. The check gate passe
 | **Claude** (Anthropic chat assistant) | Used by Member 1 in chat to draft the structured AI Assistant prompts, review AI Assistant's reports, catch gaps/inconsistencies, and explain SQE concepts | Prompt specifications archived in [`docs/team/prompts/`](prompts/) (`ANTIGRAVITY_PROMPT_MEMBER1.md`, `ANTIGRAVITY_PROMPT_PART2.md`, `ANTIGRAVITY_PROMPT_PART3_USE_CASES.md`, `ANTIGRAVITY_PROMPT_4_5_AND_FOLLOWUP_MESSAGES.md`) | Reviewed every prompt against course requirements and repo state before sending to AI Assistant; verified AI Assistant's outputs against raw logs and GitHub Actions runs. |
 
 Smaller follow-up corrections typed in chat are not archived as files.
+
+---
+
+## Prompt Part 7 & 8 — Finalising Shared Documents & PDF Build (`member1/final-shared-docs-and-pdf`)
+
+| Field | Value |
+|---|---|
+| Tool | Antigravity (Google DeepMind) |
+| Date | 2026-11-29 |
+| Purpose | Finalise shared test management documents (`07_test_plan_and_estimation.md`, `08_risk_register_and_exit_criteria.md`, `09_monitoring_and_completion.md`, `10_weekly_progress_member2.md`) and rebuild `Project_24I-3112_24I-3097_24I-0761_C.pdf` because Member 2 was unavailable. |
+| Output | Recomputed effort table (`78.00 h` actual vs `92.48 h` expected, `-15.7%` variance — NOT MET), updated brief marks weighting, set E2E total to `27` (`10 + 8 + 9`), updated EC-3 to `Partially Met` and release decision to `GO with accepted known issues`, generated 5x5 `risk_heatmap.png` (all 10 risks) and `gqm_velocity_chart.png`, removed duplicate/stale M2 completion & failing local screenshots from PDF output, replaced raw LaTeX/broken fences/swallowed HTML tags, added verbatim MCC/MC/DC, 21 PIT survivors, and UC1/UC2 specs to `Member1_PDF_Section.md`, fixed M3 Lighthouse table (`75/79/76`), and added 2-pass real TOC page numbering + real `git log` appendix in `tools/assemble_report.py` & `tools/generate_pdf.py`. |
+| What was checked | Verified Lighthouse `*.report.json` URLs/scores, GitHub Issues (`#4` closed, `#8`/`#9` open; `#25..#35` 404), effort arithmetic via Python, and rebuilt `Project_24I-3112_24I-3097_24I-0761_C.pdf` cleanly. |
+| What was changed | Updated `01_system_and_scope.md`, `07_test_plan_and_estimation.md`, `08_risk_register_and_exit_criteria.md`, `09_monitoring_and_completion.md`, `10_weekly_progress_member2.md`, `Member1_PDF_Section.md`, `Member2_PDF_Section.md`, `docs/m3/report/Member3_Quality_Engineering_Report.md`, `Final_Project_Report_Combined.md`, `tools/assemble_report.py`, `tools/generate_pdf.py`, added `tools/render_pdf.mjs`, `docs/team/evidence/risk_heatmap.png`, `docs/team/evidence/gqm_velocity_chart.png`, and `Project_24I-3112_24I-3097_24I-0761_C.pdf`. |

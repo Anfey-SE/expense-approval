@@ -13,8 +13,8 @@
 | **Repository URL** | https://github.com/Anfey-SE/expense-approval |
 | **Upstream Repository** | https://github.com/LijuanTang94/expense-approval (MIT Licence) |
 | **Baseline Commit** | `ae596c3` |
-| **Final Integration** | Merged across PRs #14 through #21 to `master` |
-| **Group Members** | **Member 1: Amna Hafeez (24I-3112) —** Static Analysis, White-Box Unit Testing, PIT Mutation, CI Quality Gate, UC1/UC2<br>**Member 2: Humna Attique (24I-3097) —** Test Management Lead, OpenAPI Specification, EP/BVA Test Data Generator, API Test Suite, UC3/UC4, PDF Compilation<br>**Member 3: Uswa Shafiq (24I-0761) —** Usability & WCAG 2.1 AA Accessibility, Defensive Security, k6 Performance, ACID Failure Recovery, UC5/UC6, Defect RCA |
+| **Final Integration** | Merged through PR #24 on `master` (final shared docs & PDF finalised by Member 1) |
+| **Group Members** | **Member 1: Amna Hafeez (24I-3112) —** Static Analysis, White-Box Unit Testing, PIT Mutation, CI Quality Gate, UC1/UC2<br>**Member 2: Humna Attique (24I-3097) —** Test Management Lead, OpenAPI Specification, EP/BVA Test Data Generator, API Test Suite, UC3/UC4<br>**Member 3: Uswa Shafiq (24I-0761) —** Usability & WCAG 2.1 AA Accessibility, Defensive Security, k6 Performance, ACID Failure Recovery, UC5/UC6, Defect RCA |
 
 ---
 
@@ -26,28 +26,27 @@ This document compiles the complete, end-to-end quality engineering deliverables
 
 | Functional Area | Primary Deliverables | Lead Author | Marks Weighting | Status |
 |---|---|---|---|---|
-| **System & Scope** | Baseline verification, 16 functional requirements, 4 business rules, 3 user roles, seed data & environment reset scripts | Member 1 (Shared) | 5 Marks | Complete (docs/team/01_system_and_scope.md) |
-| **Static Analysis** | SonarQube Community scan, file/method complexity, 0 debt/code smells, documentation of upstream security rules | Member 1 (24i-3112) | 5 Marks | Complete (Rating A Reliability, Rating D Security documented) |
-| **White-Box Testing** | JaCoCo 100% line/branch enforcement on 6 core classes, MCC & MC/DC on `assertCanDecide`, 136 team unit tests | Member 1 (24i-3112) | 16 Marks | Complete (100% JaCoCo, 100% MC/DC) |
-| **Mutation Testing** | PIT mutation analysis, 2 custom domain mutators (department check, approver swap), 99% mutation score | Member 1 (24i-3112) | 8 Marks | Complete (81/82 mutants killed in DEFAULTS) |
-| **CI Quality Gate** | GitHub Actions pipeline enforcing coverage, SonarQube quality gate, and mutation thresholds | Member 1 (24i-3112) | Shared | Complete (Blocked PR #3 demo, Fix PR #5 merged) |
-| **Test Plan & Estimation** | 5-week schedule, 3-point effort estimation ($E = rac{O+4M+P}{6}$) vs actuals, variance analysis | Member 2 (24i-3097) | 5 Marks | Complete (82.50h actual vs 89.81h expected, variance -8.1%) |
-| **Risk & Exit Criteria** | 5x5 Risk Matrix (8 product risks, 2 project risks), 3 measurable exit criteria | Member 2 (24i-3097) | 5 Marks | Complete (EC-1, EC-2, EC-3 verified MET) |
-| **Monitoring & Completion** | Weekly GQM metric tracking, test completion report, release recommendation | Member 2 (24i-3097) | 5 Marks | Complete (GO FOR RELEASE, 0 open Critical/High defects) |
-| **OpenAPI & Test Data Generator** | OpenAPI 3.0.3 spec (11 endpoints), automated EP/BVA generator (257 test cases), live regeneration demo | Member 2 (24i-3097) | 7 Marks | Complete (openapi.yaml, generate_test_data.py) |
-| **API & Integration Tests** | 120 API tests (EP, BVA, state transitions, idempotency, concurrent double-approve, coverage tracking) | Member 2 (24i-3097) | 10 Marks | Complete (120/120 passing in CI job python-api-tests) |
-| **Usability & Accessibility** | Lighthouse audits, axe-core scans, UI remediation commit `53f7568`, keyboard navigation tests | Member 3 (24i-0761) | 5 Marks | Complete (Lighthouse 75 to 100/100, 0 axe serious violations) |
-| **Defensive Security** | 5-role access decision matrix, OWASP ZAP passive scan (0 High), npm audit, Dependency-Check | Member 3 (24i-0761) | 6 Marks | Complete (58 ZAP alerts: 0 High, 12 Medium, 26 Low, 20 Info) |
-| **Performance & Recovery** | k6 load tests (4 runs, 11,318 requests, p95 13-19 ms vs 250 ms SLA), PostgreSQL failure recovery test | Member 3 (24i-0761) | 5 Marks | Complete (p95 <= 19.19 ms, 0.00% errors, 0 duplicate rows) |
-| **Defect Management & RCA** | 6 GitHub issue drafts, 5 Whys root cause analysis, Pareto distribution (89.6% concentration), Fishbone | Member 3 (24i-0761) | 5 Marks | Complete (docs/m3/defects/, Pareto & Fishbone diagrams) |
-| **Browser E2E Use Cases** | Playwright E2E automation for UC1 through UC6: M1 (UC1/UC2), M2 (UC3/UC4), M3 (UC5/UC6) | All Members | 12 Marks | Complete (25 Playwright tests passing: M1 8, M2 8, M3 9) |
-| **AI Usage Transparency** | Prompts, tools consulted, output evaluation, verification procedures, and integrity statements | All Members | 6 Marks | Complete (M1, M2, M3 individual disclosures) |
-| **Final Submission Package** | PDF compilation (M2), Git zip assembly (M1), Evidence verification (M3) | Member 2 Lead | 2 Marks | Complete (Project_24I-3112_24I-3097_24I-0761_C.pdf) |
+| **System & Scope** | Baseline verification, 16 functional requirements, 4 business rules, 3 user roles, seed data & reset scripts | Member 1 (Shared) | 5 | Complete (`docs/team/01_system_and_scope.md`) |
+| **Static Analysis** | SonarQube Community scan, file/method complexity, 0 debt/smells, upstream security rules documented | Member 1 (24i-3112) | 5 | Complete (Reliability A, Security D documented) |
+| **Test Plan, Estimation & Traceability** | 6-week schedule, 3-point effort estimation (E = (O + 4M + P) / 6) vs actuals, 16-req RTM | Member 2 (24i-3097) | 7 | Complete (78.00h actual vs 92.48h expected, -15.7% NOT MET) |
+| **Risk Register & Exit Criteria** | 5x5 Risk Matrix (8 product + 2 project risks), heat map, EC-1/EC-2/EC-3 | Member 2 (24i-3097) | 5 | EC-1 Met, EC-2 Met, EC-3 Partially Met |
+| **Monitoring & Completion Report** | Weekly GQM tracking, test completion report, release recommendation | Member 2 (24i-3097) | 5 | Complete (`GO with accepted known issues`) |
+| **White-Box Testing** | JaCoCo 100% line/branch on 6 core classes, MCC & MC/DC on `assertCanDecide`, 136 team unit tests | Member 1 (24i-3112) | 16 | Complete (100% JaCoCo, 100% MC/DC) |
+| **OpenAPI & Test Data Generator** | OpenAPI 3.0.3 spec (11 paths; 10 implemented), EP/BVA generator (257 cases), live regen demo | Member 2 (24i-3097) | 7 | Complete (`openapi.yaml`, `generate_test_data.py`) |
+| **API & Integration Tests** | 120 API tests (EP, BVA, state transitions, idempotency, concurrent double-approve, coverage) | Member 2 (24i-3097) | 10 | Complete (120/120 passing in CI `python-api-tests`) |
+| **Use-Case Specifications (UC1-UC6)** | Formal specs with preconditions, postconditions, 2+ alt & 2+ exc flows per UC | All Members | 3 | Complete (UC1/UC2 M1, UC3/UC4 M2, UC5/UC6 M3) |
+| **Use-Case Automation (UC1-UC6)** | Playwright E2E automation: M1 (10), M2 (8), M3 (9) | All Members | 6 | Complete (27/27 Playwright tests passing) |
+| **Mutation Testing & CI Gate** | PIT mutation + 2 custom mutators (99%, 81/82), GitHub Actions CI (`quality-gate`), PR #3/#5 | Member 1 (24i-3112) | 8 | Complete (81/82 killed; PR #3 blocked, PR #5 green) |
+| **Usability & Accessibility** | Lighthouse audits, axe-core scans, UI fix `53f7568`, keyboard navigation tests | Member 3 (24i-0761) | 5 | Complete (`/requests/new` 75 -> 100/100, 0 axe) |
+| **Defensive Security** | 5-role access matrix, OWASP ZAP passive scan (0 High), npm audit (2 High dev), Dependency-Check | Member 3 (24i-0761) | 6 | ZAP 0 High; 2 High npm audit (dev) & NVD key open |
+| **Performance & Recovery** | k6 load tests (4 runs, 11,318 reqs, p95 13.12-19.19 ms), PostgreSQL failure recovery (0 dupes) | Member 3 (24i-0761) | 5 | Complete (p95 <= 19.19 ms, 0.00% err, 0 dupes) |
+| **Defect Management & RCA** | Issue drafts, GitHub Issues (#4 closed, #8/#9 open), 5 Whys RCA, Pareto & Fishbone | Member 3 (24i-0761) | 7 | Complete (`docs/m3/defects/`, `docs/team/issues/`) |
+| **Viva & AI-Use Record** | Individual AI-use disclosures, prompt archives, viva readiness notes | All Members | 20 | Complete (M1, M2, M3 disclosures) |
 
 ---
 
 # PART I: SHARED TEST MANAGEMENT & SYSTEM SPECIFICATION
-*(Prepared by Member 2 — Shared Test Management Lead)*
+*(Originally drafted by Member 2 — Shared Test Management Lead; finalised by Member 1 because Member 2 was unavailable)*
 
 # Task 1 & 3 — System Description, Installation, and Scope
 
@@ -63,13 +62,13 @@ This document compiles the complete, end-to-end quality engineering deliverables
 
 ## 2. Installation and Start-up Commands
 
-All commands verified on Windows 11, Java 21.0.13.1 (Eclipse Temurin), Docker 29.8.1.
+All commands verified on Windows 11, Java 21.0.13.1 (Eclipse Temurin), Docker 29.9.3 (29.8.1 at baseline).
 
 ```bash
 # 1. Start the database (PostgreSQL 16-alpine via Testcontainers-managed compose)
 docker compose up -d db
 
-# 2. Start the backend (Spring Boot dev server on port 8080 by default)
+# 2. Start the backend (Spring Boot dev server on port 8081 by default)
 ./mvnw spring-boot:run
 
 # 3. Start the React frontend (port 5173 by default)
@@ -365,8 +364,8 @@ This is an emergent property of BR2 + BR3: `MANAGER_APPROVED.approverRole()` ret
 | Member 3 | 24i-0761 | Usability/accessibility, defensive security, performance & recovery | Defect management & RCA | UC5, UC6 (Finance Review) |
 
 ### 1.4 Test Environment & Test Data
-- **Backend:** Java 21, Spring Boot 4.1, PostgreSQL 16 (Docker `postgres:16-alpine` on host port `5433`), Flyway (`V1`, `V2`).
-- **Frontend:** React 19 + Vite + TypeScript served via Spring Boot on `http://localhost:8081` (Docker Compose) or `http://localhost:5173` (dev).
+- **Backend:** Java 21 (M1/CI) / Java 25 (M2 local, per machine), Spring Boot 4.1, PostgreSQL 16 (Docker `postgres:16-alpine` on host port `5433`), Flyway (`V1`, `V2`).
+- **Frontend:** React 19 + Vite + TypeScript served via Spring Boot on `http://localhost:8081` (`application.yml` default; M2 local used `--server.port=8085` due to port conflict) or `http://localhost:5173` (Vite dev).
 - **Seeded Synthetic Accounts (`DataSeeder.java`, password `password123`):**
   - `alice@acme.com` (`EMPLOYEE`, Engineering), `bob@acme.com` (`MANAGER`, Engineering)
   - `carol@acme.com` (`EMPLOYEE`, Sales), `dave@acme.com` (`MANAGER`, Sales)
@@ -374,7 +373,7 @@ This is an emergent property of BR2 + BR3: `MANAGER_APPROVED.approverRole()` ret
 - **Reset Procedure:** `docker compose down -v && docker compose up -d` wipes volumes and re-seeds cleanly.
 - **Generated API Test Data:** `tests/team/api/generated_test_data.json` produced by `generate_test_data.py` from `openapi.yaml`.
 
-### 1.5 Schedule (5-Week Plan)
+### 1.5 Schedule (6-Week Plan)
 | Phase | Planned Work | Owners |
 |---|---|---|
 | Days 1–5 | Repo confirmation, local run, requirements/rules/roles, baseline commit, Google Sheet registration | M1 leads, All |
@@ -394,22 +393,24 @@ This is an emergent property of BR2 + BR3: `MANAGER_APPROVED.approverRole()` ret
 
 ## 2. Three-Point Effort Estimation vs. Actual Effort
 
-Formula: **Expected Effort $E = \frac{O + 4M + P}{6}$** (hours), **Std Dev $SD = \frac{P - O}{6}$**.
+Formula: **Expected Effort E = (O + 4M + P) / 6** (hours), **Std Dev SD = (P - O) / 6**.
 
-| Area / Activity | Owner | Optimistic ($O$) | Most Likely ($M$) | Pessimistic ($P$) | Expected ($E$) | Actual Effort (h) | Variance (Actual − $E$) |
+| Area / Activity | Owner | Optimistic (O) | Most Likely (M) | Pessimistic (P) | Expected (E) | Actual Effort (h) | Variance (Actual - E) |
 |---|---|---|---|---|---|---|---|
-| System & Scope + Baseline | M1 | 4.0 | 6.0 | 10.0 | 6.33 | 6.50 | +0.17 |
-| Static Analysis (SonarQube + CFG) | M1 | 3.0 | 5.0 | 8.0 | 5.17 | 5.50 | +0.33 |
-| White-Box Unit Tests + MC/DC | M1 | 8.0 | 12.0 | 18.0 | 12.33 | 13.00 | +0.67 |
-| PIT Mutation + Custom Mutators + CI | M1 | 6.0 | 9.0 | 14.0 | 9.33 | 10.00 | +0.67 |
-| OpenAPI Spec + EP/BVA Generator + Demo | M2 | 5.0 | 7.0 | 11.0 | 7.33 | 7.00 | −0.33 |
-| API & Integration Tests (pytest) | M2 | 6.0 | 8.0 | 12.0 | 8.33 | 8.00 | −0.33 |
+| System & Scope + Baseline | M1 | 4.0 | 6.0 | 10.0 | 6.33 | 4.00 | -2.33 |
+| Static Analysis (SonarQube + CFG) | M1 | 3.0 | 5.0 | 8.0 | 5.17 | 4.00 | -1.17 |
+| White-Box Unit Tests + MC/DC | M1 | 8.0 | 12.0 | 18.0 | 12.33 | 9.50 | -2.83 |
+| PIT Mutation + Custom Mutators + CI | M1 | 6.0 | 9.0 | 14.0 | 9.33 | 8.50 | -0.83 |
+| OpenAPI Spec + EP/BVA Generator + Demo | M2 | 5.0 | 7.0 | 11.0 | 7.33 | 7.00 | -0.33 |
+| API & Integration Tests (pytest) | M2 | 6.0 | 8.0 | 12.0 | 8.33 | 8.00 | -0.33 |
 | Test Plan, Risk, Monitoring, Completion | M2 | 6.0 | 8.0 | 12.0 | 8.33 | 8.50 | +0.17 |
-| E2E Use Cases (UC1–UC6, 2 each) | All | 9.0 | 12.0 | 18.0 | 12.50 | 14.00 | +1.50 |
-| Usability & Accessibility (LH + axe) | M3 | 5.0 | 7.0 | 11.0 | 7.33 | 4.50 | −2.83 |
-| Security & Performance (ZAP + k6) | M3 | 7.0 | 10.0 | 15.0 | 10.33 | 5.50 | −4.83 |
-| Defect Management & RCA | M3 | 3.0 | 5.0 | 8.0 | 5.17 | 3.00 | −2.17 |
-| **Grand Total (M1 + M2 + M3 Complete)** | **All** | **62.0** | **87.0** | **133.0** | **89.81** | **82.50** | **−7.31 (−8.1%)** |
+| E2E Use Cases (UC1-UC6) | All (M1 6.0, M2 4.5, M3 5.0) | 9.0 | 12.0 | 18.0 | 12.50 | 15.50 | +3.00 |
+| Usability & Accessibility (LH + axe) | M3 | 5.0 | 7.0 | 11.0 | 7.33 | 4.50 | -2.83 |
+| Security & Performance (ZAP + k6) | M3 | 7.0 | 10.0 | 15.0 | 10.33 | 5.50 | -4.83 |
+| Defect Management & RCA | M3 | 3.0 | 5.0 | 8.0 | 5.17 | 3.00 | -2.17 |
+| **Grand Total (M1 32.0 + M2 28.0 + M3 18.0)** | **All** | **62.0** | **89.0** | **137.0** | **92.48** | **78.00** | **-14.48 (-15.7%)** |
+
+*Note: M3 split (4.5 / 5.5 / 3.0 + 5.0 UC5/UC6 = 18.0 h) is as reported by Member 3, pending her confirmation. Grand-total variance (-15.7%) is outside the ±10% GQM target (**NOT MET**) because most areas finished faster than the three-point estimates.*
 
 ---
 
@@ -467,15 +468,21 @@ All 16 functional requirements (`REQ-A1..A4`, `REQ-E1..E8`, `REQ-AP1..AP4`) and 
 | **PJ-01** | **Docker / Testcontainers API version mismatch:** Docker 29+ breaks older Testcontainers `api.version` during Maven integration tests. | 4 | 4 | **16** | Critical | Pinned `-Dapi.version=1.44` in `pom.xml` surefire config and documented in `01_system_and_scope.md` & CI workflow. |
 | **PJ-02** | **Cross-member handoff & schedule drift:** Delay in baseline/CI or OpenAPI spec blocks downstream API, E2E, and security runs. | 2 | 4 | **8** | Medium | Weekly progress tracking (GQM metrics) by M2; early baseline commit and CI skeleton by M1. |
 
+### 1.3 Risk Heat Map (5 × 5 Matrix — All 10 Risks)
+
+Plotted from the exact `(L, I)` coordinates above (`PR-01`..`PR-08`, `PJ-01`..`PJ-02`):
+
+![5x5 Risk Heat Map](docs/team/evidence/risk_heatmap.png)
+
 ---
 
 ## 2. Measurable Exit Criteria
 
 | Exit ID | Category | Measurable Target | Linked Highest Risk(s) | Actual Verified Result | Status |
 |---|---|---|---|---|---|
-| **EC-1** | **Functional & Mutation Quality** | **100%** statement & branch coverage on scoped server-side business logic (`JaCoCo`), **100%** MC/DC pair coverage on `assertCanDecide`, **>= 90%** PIT mutation score (with custom BR2/BR3/BR4 mutators), **100%** pass rate on generated EP/BVA API tests and UC1–UC6 Playwright flows, and **0** open Critical/High defects. | **PR-01** (15), **PR-02** (15) | **100%** statement & branch (JaCoCo), **100%** MC/DC, **≥90%** PIT mutation score, **120/120** API tests pass, **25/25** Playwright E2E tests pass (UC1–UC6: M1 8/8, M2 8/8, M3 9/9), **0** Critical/High open defects. | **MET [Passed]** |
-| **EC-2** | **Performance & Reliability** | Under k6 load (1 user and 5+ concurrent users, 60s+ sustained), **p95 <= 500 ms** and **< 1%** unexpected request failures; failure-and-recovery test leaves **0** duplicate approval trail rows. | **PR-02** (15), **PR-03** (12), **PJ-01** (16) | k6 4 runs (11,318 requests, 0.00% failures): 1 VU $p95 = 13.12–16.78\text{ ms}$, 5 VU $p95 = 18.60–19.19\text{ ms}$ (vs $\le 250\text{ ms}$ SLA); recovery test verified **exactly 0 duplicate approval trail rows** (`approvals.length === 2`). | **MET [Passed]** |
-| **EC-3** | **Security & Accessibility** | **0** unverified Critical/High security findings in OWASP ZAP passive scan / Dependency-Check / `npm audit`, **100%** pass on Playwright role-access matrix checks, and Lighthouse Accessibility score **>= 90** after UI fix with **0** critical `axe-core` violations. | **PR-01** (15), **PR-07** (10), **PR-08** (9) | **0** High ZAP alerts (12 Med, 26 Low, 20 Info); **5/5** role access tests passed; Lighthouse Accessibility on `/requests/new` jumped **75 → 100/100**; **0** critical/serious axe-core violations on fixed screen; 3/3 keyboard nav passed. | **MET [Passed]** |
+| **EC-1** | **Functional & Mutation Quality** | **100%** statement & branch coverage on scoped server-side business logic (`JaCoCo`), **100%** MC/DC pair coverage on `assertCanDecide`, **>= 90%** PIT mutation score (with custom BR2/BR3/BR4 mutators), **100%** pass rate on generated EP/BVA API tests and UC1–UC6 Playwright flows, and **0** open Critical/High defects. | **PR-01** (15), **PR-02** (15) | **100%** statement & branch on 6 scoped classes (`JaCoCo`, 136 team tests), **100%** MC/DC, **81/82 (99%)** PIT mutation score (`DEFAULTS + custom`), **120/120** API tests pass, **27/27** Playwright E2E tests pass (M1 10/10, M2 8/8, M3 9/9), **0** Critical/High open functional defects. | **MET** |
+| **EC-2** | **Performance & Reliability** | Under k6 load (1 user and 5+ concurrent users, 60s+ sustained), **p95 <= 500 ms** (stricter M3 pre-set SLA: **<= 250 ms**) and **< 1%** unexpected request failures; failure-and-recovery test leaves **0** duplicate approval trail rows. | **PR-02** (15), **PR-03** (12), **PJ-01** (16) | k6 4 runs (11,318 requests, 0.00% failures): 1 VU p95 = 13.12–16.78 ms, 5 VU p95 = 18.60–19.19 ms (vs <= 250 ms M3 SLA / <= 500 ms EC-2 target); recovery test verified **0 duplicate approval trail rows** (`approvals.length === 2`). | **MET** |
+| **EC-3** | **Security & Accessibility** | **0** unverified Critical/High security findings in OWASP ZAP passive scan / Dependency-Check / `npm audit`, **100%** pass on Playwright role-access matrix checks, and Lighthouse Accessibility score **>= 90** after UI fix with **0** critical `axe-core` violations. | **PR-01** (15), **PR-07** (10), **PR-08** (9) | **0** High ZAP alerts (12 Med, 26 Low, 20 Info); **5/5** role access tests passed; Lighthouse Accessibility on `/requests/new` jumped **75 -> 100/100** (other 3 screens 75–79); **0** critical/serious axe violations on `/requests/new`; **2 High** `npm audit` findings (`vite`, `source-map-js`, triaged as dev-only) & Dependency-Check NVD API error remain open. | **PARTIALLY MET** |
 
 ---
 
@@ -597,10 +604,10 @@ All 16 functional requirements (`REQ-A1..A4`, `REQ-E1..E8`, `REQ-AP1..AP4`) and 
 | **Defect Density** | Total defects (EW-1, EW-2) / Total requirements (16) | **0.125** | ≤ 0.5 |
 | **Requirements Coverage** | Requirements traced to ≥ 1 automated test / Total requirements | **100%** (16 / 16) | 100% |
 | **API Test Pass Rate** | API tests passing / Total API tests | **100%** (120 / 120) | 100% |
-| **E2E Test Pass Rate** | E2E tests passing / Total E2E tests (M1 + M2 + M3) | **100%** (25 / 25) | 100% |
-| **Mutation Score** | Killed mutants / Total non-equivalent mutants (PIT) | **≥ 90%** (M1 PIT run) | ≥ 90% |
-| **Defect Reopen Rate** | Reopened defects / Total closed defects | **0%** (0 reopened) | ≤ 10% |
-| **Estimation Variance (Overall)** | Actual − Expected effort (M1 + M2 + M3) | **−7.31 h (−8.1%)** (82.50 vs 89.81 h) | ±10% |
+| **E2E Test Pass Rate** | E2E tests passing / Total E2E tests (M1 + M2 + M3) | **100%** (27 / 27: M1 10, M2 8, M3 9) | 100% |
+| **Mutation Score** | Killed mutants / Total non-equivalent mutants (PIT) | **99%** (81 / 82 in DEFAULTS+custom) | >= 90% |
+| **Defect Reopen Rate** | Reopened defects / Total closed defects | **0%** (0 reopened) | <= 10% |
+| **Estimation Variance (Overall)** | Actual - Expected effort (M1 + M2 + M3) | **-14.48 h (-15.7%)** (78.00 vs 92.48 h) — **NOT MET** | ±10% |
 
 ---
 
@@ -610,12 +617,12 @@ All 16 functional requirements (`REQ-A1..A4`, `REQ-E1..E8`, `REQ-AP1..AP4`) and 
 
 | Test Area | Scope | Tests Written | Tests Passing | Coverage |
 |---|---|---|---|---|
-| **Unit (M1)** | Business logic classes: `ExpenseService`, `AuthService`, domain model | ≥ 40 test cases | [Passed] All pass | 100% statement + branch (JaCoCo) |
-| **MC/DC (M1)** | `assertCanDecide` condition matrix | Full MC/DC pair set for all 3 Boolean conditions | [Passed] Complete | 100% MC/DC |
-| **PIT Mutation (M1)** | Business-rule module + 2 custom mutators | ≥ 15 surviving mutants analysed; killable ones killed | Done [Complete] | ≥ 90% mutation score |
-| **API & Integration (M2)** | All 11 `/api/auth/*` and `/api/requests/*` endpoints, EP + BVA + state + role + idempotency | **120** | [Passed] 120 / 120 | 100% endpoint × method × EP partition |
+| **Unit (M1)** | 6 scoped classes (`ExpenseService`, `AuthService`, `RequestStatus`, `ExpenseRequest`, `JwtService`, `AppUserPrincipal`) + DTO validation | **136** (`*WhiteBoxTest`) | [Passed] 136 / 136 | 100% line & branch on 6 scoped classes (JaCoCo) |
+| **MC/DC (M1)** | `assertCanDecide` condition matrix | Full MC/DC pair set (7 reachable paths) | [Passed] Complete | 100% MC/DC |
+| **PIT Mutation (M1)** | Business-rule module + 2 custom mutators | 21 survivors analysed in `ALL+custom` (16 killed, 5 equiv) | [Passed] **81 / 82 (99%)** | 99% mutation score (`DEFAULTS+custom`) |
+| **API & Integration (M2)** | `/api/auth/*` and `/api/requests/*` endpoints (10 implemented; 11 in `openapi.yaml`), EP + BVA + state + role + idempotency | **120** | [Passed] 120 / 120 | 100% endpoint × method × EP partition |
 | **E2E UC3 & UC4 (M2)** | Manager review — approve / reject + alt + exception flows | **8** | [Passed] 8 / 8 | 2 UCs × (happy + 2 alt + 2 exc) |
-| **E2E UC1 & UC2 (M1)** | Employee submit workflow | **8** | [Passed] 8 / 8 | UC1, UC2 complete |
+| **E2E UC1 & UC2 (M1)** | Employee submit & create workflows | **10** | [Passed] 10 / 10 | UC1 (5 flows) + UC2 (5 flows) |
 | **E2E UC5 & UC6 (M3)** | Finance approve / reject | **9** | [Passed] 9 / 9 | 100% pass (20.1s runtime) |
 | **Usability & Accessibility (M3)** | Lighthouse + axe-core on key screens; keyboard navigation | **3** Playwright + audits | [Passed] All pass | Lighthouse 100/100, 0 axe serious violations |
 | **Security (M3)** | OWASP ZAP passive scan + Dependency-Check / npm audit + role-access matrix | **5** Playwright + audits | [Passed] All pass | 5/5 role access passed, 0 High ZAP alerts |
@@ -639,9 +646,12 @@ All 16 functional requirements (`REQ-A1..A4`, `REQ-E1..E8`, `REQ-AP1..AP4`) and 
 | ID | Severity | Priority | Status | Description | Triage Decision |
 |---|---|---|---|---|---|
 | **EW-1** | Medium | P3 | Open | `GET /api/requests?page=-1&size=0` returns HTTP 200 (clamped) instead of HTTP 400 | Accept for now — clamping is safe; fix in next sprint |
-| **EW-2** | Medium | P2 | Open | `POST /api/requests/{id}/reject` accepts blank/null comment, leaving employees without actionable feedback | Recommend `@NotBlank` on DTO; patch before production |
-
-> **No Critical or High open defects.** Both open defects are Medium severity.
+| **EW-2 / M3 Issue #05** | Medium | P2 | Open | `POST /api/requests/{id}/reject` accepts blank/null comment, leaving employees without actionable feedback | Recommend `@NotBlank` on DTO; patch before production |
+| **GitHub Issue #8** | Minor (UX) | P3 | Open | `NewRequest.tsx` displays generic `"Request validation failed"` instead of field-level `"currency must be 3 letters"` | Accepted for release; fix in UI validation handler |
+| **GitHub Issue #9** | Observation | — | Open | `PUT /api/requests/{id}` exists in `ExpenseController.java`, but no edit form exists in the React UI | Documented observation; API covered by Member 2 |
+| **M3 `npm audit` (2 High) / Issue #04** | High (dev only) | P1 | Open | `vite` (8.2.0–8.2.2) & `source-map-js` (1.0.0–1.2.1) advisories in frontend dev bundler | Triaged by M3 as dev-server only (production serves static assets); upgrade `vite` & `source-map-js` |
+| **M3 Issue #02 & #03** | Major / Medium | P1/P2 | Open | Missing anti-clickjacking (`X-Frame-Options`) and CSP headers in ZAP passive scan | Configure Spring Security headers in next hardening sprint |
+| **M3 Issue #06** | Low / Operational | P3 | Open | OWASP Dependency-Check Maven build failed without `NVD_API_KEY` | Configure `NVD_API_KEY` secret in CI |
 
 ---
 
@@ -666,23 +676,22 @@ All 16 functional requirements (`REQ-A1..A4`, `REQ-E1..E8`, `REQ-AP1..AP4`) and 
 
 | Exit Criterion | Target | Current Status | Met? |
 |---|---|---|---|
-| **EC-1 — Functional & Mutation Quality** | 100% branch coverage (JaCoCo) · 100% MC/DC · ≥ 90% PIT score · 100% EP/BVA + E2E pass · 0 open Critical/High defects | 100% branch (M1) · 100% MC/DC (M1) · ≥ 90% PIT (M1) · 120/120 API + 25/25 E2E (M1: 8, M2: 8, M3: 9) · 0 Critical/High defects | [Passed] **Met** |
-| **EC-2 — Performance & Reliability** | p95 ≤ 500 ms · < 1% unexpected failures · 0 duplicate approval rows after recovery | 4 k6 runs (11,318 reqs, 0.00% fail, p95 <= 19.19 ms) · failure recovery passed with exactly 0 duplicate rows | [Passed] **Met** |
-| **EC-3 — Security & Accessibility** | 0 unverified Critical/High ZAP / Dependency-Check findings · 100% role-access matrix pass · Lighthouse Accessibility ≥ 90 after fix | 0 High ZAP alerts · 5/5 role access passed · Lighthouse 100/100 on `/requests/new` · 0 axe critical/serious violations | [Passed] **Met** |
+| **EC-1 — Functional & Mutation Quality** | 100% branch coverage (JaCoCo) · 100% MC/DC · >= 90% PIT score · 100% EP/BVA + E2E pass · 0 open Critical/High functional defects | 100% branch on 6 scoped classes (136 unit tests) · 100% MC/DC · **81/82 (99%)** PIT · 120/120 API + **27/27** E2E (M1: 10, M2: 8, M3: 9) · 0 Critical/High functional defects | [Passed] **Met** |
+| **EC-2 — Performance & Reliability** | p95 <= 500 ms (M3 pre-set SLA <= 250 ms) · < 1% unexpected failures · 0 duplicate approval rows after recovery | 4 k6 runs (11,318 reqs, 0.00% fail, p95 <= 19.19 ms) · failure recovery passed with 0 duplicate rows | [Passed] **Met** |
+| **EC-3 — Security & Accessibility** | 0 unverified Critical/High ZAP / Dependency-Check / `npm audit` findings · 100% role-access matrix pass · Lighthouse Accessibility >= 90 after fix | 0 High ZAP alerts · 5/5 role access passed · Lighthouse 100/100 on `/requests/new` · 0 axe critical/serious violations on fixed screen · 2 High `npm audit` findings (triaged dev-only) & Dependency-Check NVD API error open | **Partially Met** |
 
 ---
 
 ### 3.6 Release Recommendation
 
-> **GO FOR RELEASE — Unconditional Release Approval.**
+> **GO FOR RELEASE — With Accepted Known Issues.**
 
 **Rationale:**
 
-- [Passed] **All three Measurable Exit Criteria (EC-1, EC-2, EC-3) are 100% MET.**
-- [Passed] **Functional & Mutation Quality (EC-1):** 100% requirements coverage (16/16), 100% business-logic branch coverage, 100% MC/DC pair coverage, ≥ 90% PIT mutation score, 120/120 API tests passing, 25/25 Playwright E2E tests passing, 0 open Critical or High defects.
-- [Passed] **Performance & Reliability (EC-2):** Sustained k6 load tests demonstrate p95 response time of 19.19 ms (under 250 ms SLA by > 12x) with 0.00% failure rate across 11,318 requests; ACID transactional rollback verified under mid-transaction DB failure with exactly 0 duplicate approval trail rows.
-- [Passed] **Security & Accessibility (EC-3):** 0 High OWASP ZAP alerts, 5/5 role access matrix tests passed, Lighthouse Accessibility score of 100/100 (+25 point improvement after fix), 0 axe-core serious violations.
-- [Accepted] Two Medium-severity endpoint weaknesses (EW-1 pagination clamping and EW-2 blank rejection comment) are formally documented with mitigation and triage recommendations in GitHub issue drafts.
+- [Passed] **Functional & Mutation Quality (EC-1 Met):** 100% requirements coverage (16/16), 100% business-logic & security-rule branch coverage (6 scoped classes, 136 team unit tests), 100% MC/DC pair coverage, **81/82 (99%)** PIT mutation score, 120/120 API tests passing, **27/27** Playwright E2E tests passing (M1 10, M2 8, M3 9).
+- [Passed] **Performance & Reliability (EC-2 Met):** Sustained k6 load tests demonstrate p95 response time of 19.19 ms (under both 500 ms EC-2 target and 250 ms M3 SLA) with 0.00% failure rate across 11,318 requests; ACID transactional rollback verified under mid-transaction DB failure with 0 duplicate approval trail rows.
+- [Accepted] **Security & Accessibility (EC-3 Partially Met):** 0 High OWASP ZAP alerts, 5/5 role access matrix tests passed, Lighthouse Accessibility score of 100/100 on `/requests/new` (+25 point improvement after fix), 0 axe-core serious violations on fixed screen; 2 High `npm audit` findings (dev bundler only, `vite` & `source-map-js`) and Dependency-Check NVD key requirement remain open.
+- [Accepted] **Accepted Known Issues:** EW-1 (Medium), EW-2 / M3 Issue #05 (Medium), GitHub Issue #8 (Minor UX), GitHub Issue #9 (Observation), M3 Issues #02/#03/#04/#06 are formally documented and accepted for release with next-sprint remediation plans.
 
 ---
 
@@ -710,7 +719,7 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 
 **Project:** SE3002 SQE Final Project — Expense Approval MIS  
 **Repository:** `Anfey-SE/expense-approval`  
-**GQM Objective:** Evaluate and control testing quality across 6 project weeks to ensure $\ge 80\%$ requirements coverage, defect density $< 0.5$ defects/requirement, and $0\%$ reopen rate.
+**GQM Objective:** Evaluate and control testing quality across 6 project weeks to ensure >= 80% requirements coverage, defect density < 0.5 defects/requirement, and 0% reopen rate.
 
 ---
 
@@ -722,16 +731,14 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 ### GQM Metrics Table
 | Goal | Metric | Target | Actual | Status |
 |---|---|---|---|---|
-| Traceability | Functional & Non-Functional Reqs Identified | $\ge 10$ | 16 (12 functional, 4 non-functional) | **MET** |
+| Traceability | Functional & Non-Functional Reqs Identified | >= 10 | 16 (12 functional, 4 non-functional) | **MET** |
 | Baseline | Baseline upstream commit pinned | 1 | `ae596c3` | **MET** |
-| Quality | Defect Density (defects / req) | $< 0.5$ | 0.000 (0 defects found) | **MET** |
-| Reliability | Defect Reopen Rate | $0\%$ | $0\%$ | **MET** |
+| Quality | Defect Density (defects / req) | < 0.5 | 0.000 (0 defects found) | **MET** |
+| Reliability | Defect Reopen Rate | $00% | $00% | **MET** |
 
 ### Activities & Findings
 - Inspected Spring Boot backend entities, repositories, and controllers (`ExpenseController`, `ExpenseService`, `AuthController`).
-- Mapped 16 requirements across 4 workflows:
-  - Functional: UC1 (Create Draft), UC2 (Submit), UC3 (Manager Review), UC4 (Finance Review), BR1 (Self-Approval Block), BR2 (Dept Scoping), BR3 (Role Ownership), BR4 (Optimistic Locking).
-  - Non-Functional: NF1 (Stateless JWT), NF2 (Role-scoped Pagination), NF3 (Standardized Error Schema), NF4 (Append-only Audit Trail).
+- Mapped 16 requirements from `docs/team/01_system_and_scope.md`: `REQ-A1..A4` (Auth), `REQ-E1..E8` (Expense Requests), `REQ-AP1..AP4` (Approvals), and 4 business rules (`BR1..BR4`).
 - Established quality baseline at commit `ae596c3`.
 
 ### Control Actions
@@ -748,13 +755,13 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 | Goal | Metric | Target | Actual | Status |
 |---|---|---|---|---|
 | Contract | REST endpoints specified in OpenAPI | 11 | 11 | **MET** |
-| Risk Mgmt | Risks cataloged in 5×5 matrix | $\ge 5$ | 10 (PR-01 through PR-10) | **MET** |
+| Risk Mgmt | Risks cataloged in 5×5 matrix | >= 5 | 10 (PR-01 through PR-10) | **MET** |
 | Quality | Endpoint weaknesses discovered | — | 2 (EW-1, EW-2) | Documented |
-| Quality | Defect Density (weaknesses / reqs) | $< 0.5$ | 0.125 (2 / 16) | **MET** |
-| Reliability | Defect Reopen Rate | $0\%$ | $0\%$ | **MET** |
+| Quality | Defect Density (weaknesses / reqs) | < 0.5 | 0.125 (2 / 16) | **MET** |
+| Reliability | Defect Reopen Rate | $00% | $00% | **MET** |
 
 ### Activities & Findings
-- Wrote `docs/team/07_test_plan_and_estimation.md` featuring 3-point estimation (Optimistic: 8h, Most Likely: 12h, Pessimistic: 18h $\rightarrow$ Expected: 12.33h).
+- Wrote `docs/team/07_test_plan_and_estimation.md` featuring 3-point estimation (Optimistic: 8h, Most Likely: 12h, Pessimistic: 18h -> Expected: 12.33h).
 - Wrote `docs/team/08_risk_register.md` cataloging 10 product and project risks.
 - Authored `tests/team/api/openapi.yaml` covering all 11 endpoints with exact Bean Validation constraints (`@Size`, `@Digits(10,2)`, `@PastOrPresent`, `@Positive`).
 - Discovered 2 endpoint weaknesses during spec verification:
@@ -774,12 +781,12 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 ### GQM Metrics Table
 | Goal | Metric | Target | Actual | Status |
 |---|---|---|---|---|
-| Coverage | EP test cases generated | $\ge 100$ | 162 | **MET** |
-| Boundary | 3-Point BVA test cases generated | $\ge 50$ | 95 | **MET** |
-| Automation | API test cases executed | $\ge 50$ | 97 | **MET** |
-| Execution | Test Pass Rate | $100\%$ | $100\%$ (97/97 passed) | **MET** |
-| Quality | Defect Density | $< 0.5$ | 0.125 (2 / 16) | **MET** |
-| Reliability | Defect Reopen Rate | $0\%$ | $0\%$ | **MET** |
+| Coverage | EP test cases generated | >= 100 | 162 | **MET** |
+| Boundary | 3-Point BVA test cases generated | >= 50 | 95 | **MET** |
+| Automation | API test cases executed | >= 50 | 97 | **MET** |
+| Execution | Test Pass Rate | $1000% | $1000% (97/97 passed) | **MET** |
+| Quality | Defect Density | < 0.5 | 0.125 (2 / 16) | **MET** |
+| Reliability | Defect Reopen Rate | $00% | $00% | **MET** |
 
 ### Activities & Findings
 - Implemented `tests/team/api/generate_test_data.py` synthesizing 162 EP and 95 BVA cases directly into `generated_test_data.json`.
@@ -795,16 +802,16 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 ## Week 4: Playwright E2E Automation for UC3 & UC4
 
 **Period:** Project Week 4  
-**Focus:** Automate Manager Review (UC3) and Finance Review (UC4) end-to-end user journeys via Playwright.
+**Focus:** Automate Manager Approve (UC3) and Manager Reject (UC4) end-to-end user journeys via Playwright.
 
 ### GQM Metrics Table
 | Goal | Metric | Target | Actual | Status |
 |---|---|---|---|---|
-| E2E | Playwright E2E scenarios | $\ge 6$ | 8 | **MET** |
-| Execution | E2E Test Pass Rate | $100\%$ | $100\%$ (8/8 passed) | **MET** |
+| E2E | Playwright E2E scenarios | >= 6 | 8 | **MET** |
+| Execution | E2E Test Pass Rate | $1000% | $1000% (8/8 passed) | **MET** |
 | Quality | Defects found during E2E | — | 1 (strict-mode locator ambiguity) | **RESOLVED** |
-| Quality | Defect Density | $< 0.5$ | 0.188 (3 / 16) | **MET** |
-| Reliability | Defect Reopen Rate | $0\%$ | $0\%$ | **MET** |
+| Quality | Defect Density | < 0.5 | 0.188 (3 / 16) | **MET** |
+| Reliability | Defect Reopen Rate | $00% | $00% | **MET** |
 
 ### Activities & Findings
 - Created `tests/team/e2e/test_uc3_uc4_manager_review.py` testing:
@@ -830,10 +837,10 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 | Goal | Metric | Target | Actual | Status |
 |---|---|---|---|---|
 | Transition | Allowed state transitions tested | 5 | 5 (Parametrized) | **MET** |
-| Rejection | Disallowed transitions from every state | $\ge 10$ | 15 (Parametrized) | **MET** |
-| Automation | Full API suite count | $\ge 100$ | 116 | **MET** |
-| Execution | Test Pass Rate | $100\%$ | $100\%$ (116/116 passed) | **MET** |
-| Reliability | Defect Reopen Rate | $0\%$ | $0\%$ | **MET** |
+| Rejection | Disallowed transitions from every state | >= 10 | 15 (Parametrized) | **MET** |
+| Automation | Full API suite count | >= 100 | 116 | **MET** |
+| Execution | Test Pass Rate | $1000% | $1000% (116/116 passed) | **MET** |
+| Reliability | Defect Reopen Rate | $00% | $00% | **MET** |
 
 ### Activities & Findings
 - Replaced single monolithic state-transition test with `@pytest.mark.parametrize` driven tests:
@@ -858,18 +865,18 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 |---|---|---|---|---|
 | Idempotency | Independent repeated request tests | 4 | 4 (submit, mgr approve, fin approve, reject) | **MET** |
 | Concurrency | Multi-threaded race condition tests | 1 | 1 (`threading.Barrier(2)` double-approve) | **MET** |
-| Coverage | API Endpoint Coverage vs openapi.yaml | $\ge 90\%$ | $100.0\%$ (10/10 endpoints) | **MET** |
+| Coverage | API Endpoint Coverage vs openapi.yaml | >= 90% | $100.00% (10/10 endpoints) | **MET** |
 | CI Mgmt | Automated CI execution in GitHub Actions | Green | PR #17 (`python-api-tests` job) | **MET** |
-| Integration | Member 3 metrics integrated | All | 18h effort, EC-2 & EC-3 verified | **MET** |
-| Quality | Defect Density | $< 0.5$ | 0.188 (3 / 16) | **MET** |
-| Reliability | Defect Reopen Rate | $0\%$ | $0\%$ | **MET** |
+| Integration | Member 3 metrics integrated | All | 18h effort (pending M3 confirmation), EC-2 Met, EC-3 Partially Met | **MET** |
+| Quality | Defect Density | < 0.5 | 0.188 (3 / 16) | **MET** |
+| Reliability | Defect Reopen Rate | $00% | $00% | **MET** |
 
 ### Activities & Findings
 - Split repeated requests into individual tests: double submit, double manager approve, double finance approve, and double reject.
 - Added concurrent double-approve test using 2 threads and `threading.Barrier(2)`, proving optimistic locking prevents duplicate audit trail rows.
 - Built automated API coverage reporting in `conftest.py` comparing runtime requests to `openapi.yaml`. Added gap tests for `/api/auth/me` and `/api/auth/register` to achieve 100% endpoint coverage.
 - Created `python-api-tests` job in `.github/workflows/ci.yml` with PostgreSQL service and health-checked Spring Boot backend.
-- Integrated Member 3 deliverables (18 hours actual effort, k6 p95=19.19ms, 0 critical/serious axe violations, 100/100 Lighthouse score, 0 duplicate rows in recovery test).
+- Integrated Member 3 deliverables (18 hours actual effort (pending M3 confirmation), k6 p95=19.19ms, 0 critical/serious axe violations, 100/100 Lighthouse score, 0 duplicate rows in recovery test).
 
 ### Control Actions
 - Consolidated all deliverables for final team release and viva defense.
@@ -878,25 +885,18 @@ Root-cause analysis (5 Whys + fishbone) for major defects, Pareto distribution b
 
 ## Consolidated 6-Week GQM Summary
 
-```mermaid
-xychart-beta
-    title "Test Suite Growth & Passing Velocity (Weeks 1 to 6)"
-    x-axis ["W1: Baseline", "W2: Spec", "W3: Gen+API", "W4: E2E", "W5: Matrix", "W6: Coverage"]
-    y-axis "Tests Passed" 0 --> 130
-    bar [0, 0, 97, 105, 116, 120]
-    line [0, 0, 97, 105, 116, 120]
-```
+![Test Suite Growth & Passing Velocity (Weeks 1 to 6)](docs/team/evidence/gqm_velocity_chart.png)
 
 | Metric | Week 1 | Week 2 | Week 3 | Week 4 | Week 5 | Week 6 | Target |
 |---|---|---|---|---|---|---|---|
-| **Requirements Coverage** | 100% (16/16) | 100% | 100% | 100% | 100% | 100% | $\ge 80\%$ |
-| **API Endpoint Coverage** | — | — | 80.0% | 80.0% | 80.0% | **100.0%** | $\ge 90\%$ |
-| **Total Automated Tests** | 0 | 0 | 97 | 105 | 116 | **120** | $\ge 80$ |
-| **Defect Density** | 0.000 | 0.125 | 0.125 | 0.188 | 0.188 | **0.188** | $< 0.5$ |
-| **Defect Reopen Rate** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | **0.0%** | $0.0\%$ |
-| **M3 Performance SLA (p95)**| — | — | — | — | — | **19.19 ms** | $\le 250\text{ ms}$ |
-| **M3 Accessibility (Lighthouse)**| — | — | — | — | — | **100 / 100** | $\ge 90$ |
-| **Release Recommendation** | — | — | — | — | — | **GO** | GO |
+| **Requirements Coverage** | 100% (16/16) | 100% | 100% | 100% | 100% | 100% | >= 80% |
+| **API Endpoint Coverage** | — | — | 80.0% | 80.0% | 80.0% | **100.0%** | >= 90% |
+| **Total Automated Tests** | 0 | 0 | 97 | 105 | 116 | **120** | >= 80 |
+| **Defect Density** | 0.000 | 0.125 | 0.125 | 0.188 | 0.188 | **0.188** | < 0.5 |
+| **Defect Reopen Rate** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | **0.0%** | 0.0% |
+| **M3 Performance SLA (p95)**| — | — | — | — | — | **19.19 ms** | <= 250 ms |
+| **M3 Accessibility (Lighthouse)**| — | — | — | — | — | **100 / 100** | >= 90 |
+| **Release Recommendation** | — | — | — | — | — | **GO (with accepted issues)** | GO |
 
 ---
 
@@ -940,6 +940,30 @@ Evidence: [`docs/team/03_mcdc_and_cfg.md`](03_mcdc_and_cfg.md), [`docs/team/evid
   Evidence: [`docs/team/10_coverage_scope.md`](10_coverage_scope.md), [`docs/team/evidence/06_team_only_clean_jacoco.txt`](evidence/06_team_only_clean_jacoco.txt).
 - **MCC & MC/DC (`assertCanDecide`)**: 7 feasible condition combinations (short-circuit `if` chain prevents reaching later guards when earlier ones throw) and full MC/DC independence pairs for D1, D2, D3-A, D3-B, and D4 mapped to `ExpenseServiceWhiteBoxTest`.
   Evidence: [`docs/team/03_mcdc_and_cfg.md`](03_mcdc_and_cfg.md), [`docs/team/05_decision_tables.md`](05_decision_tables.md), [`docs/team/06_state_transitions.md`](06_state_transitions.md).
+
+#### Full MCC Table for `ExpenseService.assertCanDecide` (from `03_mcdc_and_cfg.md` L152–167)
+
+| Row | D1 | D2 | A | B | D4 | Outcome | Feasible? | Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | T | — | — | — | — | NOT_PENDING | Yes | D1 true -> exit N2; D2/A/B/D4 not evaluated |
+| 2 | F | T | — | — | — | Role 403 | Yes | D2 true -> exit N4 |
+| 3 | F | F | T | T | — | Dept 403 | Yes | D3=A && B (B is `!dept.equals(myDept)`, so B=T means different dept) |
+| 4 | F | F | T | F | T | Self 403 | Yes | D3=F (A=T,B=F -> same dept), D4=T |
+| 5 | F | F | T | F | F | Allow | Yes | D3=F, D4=F -> normal return |
+| 6 | F | F | F | — | T | Self 403 | Yes | A=F (FINANCE) -> D3 short-circuits to false; D4=T |
+| 7 | F | F | F | — | F | Allow | Yes | A=F, D4=F -> normal return |
+| 8 | F | F | T | — | — | — | Infeasible | A=T means needed=MANAGER; D2=F means me.role=MANAGER; B must be evaluated |
+| — | F | F | F | T | — | — | Infeasible | A=F short-circuits; B is never read |
+
+#### MC/DC Independence Pairs Summary (`03_mcdc_and_cfg.md` L241–247)
+
+| Condition | True-case test method(s) | False-case test method(s) |
+|---|---|---|
+| D1 (`needed==null`) | `approve_statusAwaitingNobody_isNotPending_D1` (x3 statuses) | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
+| D2 (`role mismatch`) | `approve_employeeOnSubmitted_wrongRole_D2`, `approve_managerOnManagerApproved_wrongRole_D2` | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
+| A (`needed==MANAGER`) | `approve_managerOtherDepartment_isForbidden_D3_BtoTrue` | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
+| B (`!dept.equals(myDept)`) | `approve_managerOtherDepartment_isForbidden_D3_BtoTrue` | `approve_managerSameDepartment_isAllowed_D3_BtoFalse` |
+| D4 (`self-decision`) | `approve_managerOnOwnRequest_isForbidden_D4_true`, `approve_financeOnOwnRequest_isForbidden_D4_true` | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
 - **Unit suite total**: **136** team tests (`DomainWhiteBoxTest`: 15, `AuthServiceWhiteBoxTest`: 11, `ExpenseServiceWhiteBoxTest`: 53, `ExpenseDtosValidationWhiteBoxTest`: 46, `SecurityWhiteBoxTest`: 11); **168** total tests with upstream suite (`125` / `157` historically at PR #5).
   Evidence: [`docs/team/10_coverage_scope.md`](10_coverage_scope.md), [`docs/team/evidence/12_fix_pr_after_logs.zip`](evidence/12_fix_pr_after_logs.zip).
 
@@ -953,6 +977,32 @@ Evidence: [`docs/team/03_mcdc_and_cfg.md`](03_mcdc_and_cfg.md), [`docs/team/evid
   2. `SWAP_APPROVER_ROLE` (BR3/BR4): swaps `Role.MANAGER` and `Role.FINANCE` in `RequestStatus.approverRole()` (**2/2 killed**).
 - **Surviving mutants**: **21** survivors/no-coverage mutants were analysed in the extended run (`ALL` + custom): **16** were killed by new assertion-strengthening tests, and **5** remain equivalent/unreachable (1 in `DEFAULTS`: `setStatus(DRAFT)` redundant with field default; plus Hibernate lazy-touch `.size()` and `javac` `MatchException` switch defaults). See [`docs/team/04_mutation_testing.md`](04_mutation_testing.md) for the full survivor table.
   Evidence: [`docs/team/04_mutation_testing.md`](04_mutation_testing.md), [`docs/team/evidence/07_pit_defaults_custom_after_run.txt`](evidence/07_pit_defaults_custom_after_run.txt), [`docs/team/evidence/07_pit_all_custom_after_run.txt`](evidence/07_pit_all_custom_after_run.txt).
+
+#### Analysed Non-Killed Mutants (`ALL` + custom, from `04_mutation_testing.md` L122–146)
+
+| # | Class & Method | Line | PIT Status | Mutator | Classification | Reason |
+|---:|---|---:|---|---|---|---|
+| 1 | `ExpenseService.list` | 82 | `NO_COVERAGE` | `ConstructorCallMutator` | Equivalent in practice | `javac` unreachable enum switch default (`MatchException`) |
+| 2 | `ExpenseService.assertCanView` | 187 | `NO_COVERAGE` | `ConstructorCallMutator` | Equivalent in practice | `javac` unreachable enum switch default (`MatchException`) |
+| 3 | `ExpenseService.create` | 53 | `SURVIVED` | `VoidMethodCallMutator` | Equivalent | `ExpenseRequest.java:69` defaults `status = DRAFT` |
+| 4 | `ExpenseService.get` | 95 | `SURVIVED` | `NonVoidMethodCallMutator` | Equivalent in practice | `RequestDetail.of(r)` already reads `items` in tx |
+| 5 | `ExpenseService.get` | 96 | `SURVIVED` | `NonVoidMethodCallMutator` | Equivalent in practice | `RequestDetail.of(r)` already reads `approvals` in tx |
+| 6 | `ExpenseService.create` | 50 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `d.title()` not asserted (killed by `create_copiesTitleAndAllItemFields`) |
+| 7 | `ExpenseService.create` | 50 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setTitle` not asserted (killed by `create_copiesTitleAndAllItemFields`) |
+| 8 | `ExpenseService.toItem` | 64 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `item.description()` not asserted (killed) |
+| 9 | `ExpenseService.toItem` | 64 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setDescription` not asserted (killed) |
+| 10 | `ExpenseService.toItem` | 65 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `item.category()` not asserted (killed) |
+| 11 | `ExpenseService.toItem` | 65 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setCategory` not asserted (killed) |
+| 12 | `ExpenseService.toItem` | 70 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `item.incurredOn()` not asserted (killed) |
+| 13 | `ExpenseService.toItem` | 70 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setIncurredOn` not asserted (killed) |
+| 14 | `ExpenseService.transition` | 199 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `a.getRequest()` not asserted (killed by `approve_setsApprovalRequestBackReference`) |
+| 15 | `AuthService.register` | 56 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `email` not asserted (killed by `register_persistsEmailAndFullName`) |
+| 16 | `AuthService.register` | 56 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setEmail` not asserted (killed) |
+| 17 | `AuthService.register` | 58 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `fullName` not asserted (killed) |
+| 18 | `AuthService.register` | 58 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setFullName` not asserted (killed) |
+| 19 | `AuthService.login` | 71 | `SURVIVED` | `ConstructorCallMutator` | Weak assertion | Auth token arg not captured (killed by `login_passesEmailAndPasswordToAuthenticationManager`) |
+| 20 | `AuthService.login` | 71 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | Principal email not asserted (killed) |
+| 21 | `AuthService.login` | 71 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | Credentials password not asserted (killed) |
 
 ---
 
@@ -989,6 +1039,21 @@ Evidence: [`docs/team/uc/UC1_submit_draft.md`](uc/UC1_submit_draft.md), [`docs/t
 | UC2 Create | A2 | `UC2_A2_remove_button_disabled` | `uc2-create.spec.ts` L105–108 (`page.goto("/")`, absent from list) | Passed (2/2 runs) |
 | UC2 Create | E1 | `UC2_E1_blank_title` | `uc2-create.spec.ts` L128–131 (`page.goto("/")`, absent from list) | Passed (2/2 runs) |
 | UC2 Create | E2 | `UC2_E2_invalid_currency` | `uc2-create.spec.ts` L153–156 (`page.goto("/")`, absent from list) | Passed (2/2 runs); failed when `@Pattern` removed |
+
+#### UC1 & UC2 Specifications Summary (from `UC1_submit_draft.md` & `UC2_create_draft.md`)
+
+- **UC1 — Employee submits a draft for approval** (Actor: Employee `alice@acme.com`):
+  - **Preconditions:** (1) Employee is logged in. (2) A `DRAFT` expense request exists, owned by the employee, with >= 1 line item.
+  - **Postconditions:** (1) Status is `SUBMITTED` (UI + reload). (2) Approval trail has a `SUBMIT` row (`draft -> submitted`). (3) `"Submit for approval"` button is no longer visible.
+  - **Main Flow (`UC1_M`):** Create draft with 1 item -> click `"Submit for approval"` -> status becomes `submitted`, trail shows `SUBMIT`.
+  - **Alternative Flows:** `UC1_A1` (submit draft with 3 items from Travel, Meals, Supplies; verify total & trail); `UC1_A2` (create draft and do not submit; status `draft`, button visible, trail `"Not submitted yet."`).
+  - **Exception Flows:** `UC1_E1` (`"Submit for approval"` button disappears after submit and stays gone on reload); `UC1_E2` (Carol `carol@acme.com` opens Alice's request URL -> `"Request not found"`, absent from Carol's list).
+- **UC2 — Employee creates a draft with line items** (Actor: Employee `alice@acme.com`):
+  - **Preconditions:** (1) Employee is logged in.
+  - **Postconditions:** (1) New request exists with status `DRAFT`. (2) Redirected to `/requests/{id}`. (3) Title, description, currency, items, and total match submitted values.
+  - **Main Flow (`UC2_M`):** Click `"New request"`, fill 1 item, click `"Create draft"` -> lands on `/requests/{id}` with `draft` and matching total.
+  - **Alternative Flows:** `UC2_A1` (add 3 items, remove middle item via `[x]`, verify live Total updates `USD 100.00 -> USD 70.00`); `UC2_A2` (`[x]` Remove button is disabled when only 1 item remains).
+  - **Exception Flows:** `UC2_E1` (blank title blocked by HTML5 `required`, nothing created); `UC2_E2` (currency `"123"` rejected by server `@Pattern`, `.error` shows `"Request validation failed"`, nothing created).
 
 ---
 
@@ -1056,10 +1121,10 @@ Evidence: [`docs/team/uc/UC1_submit_draft.md`](uc/UC1_submit_draft.md), [`docs/t
 
 | Component | Technology |
 |---|---|
-| Backend | Java 25 (Temurin), Spring Boot 4.1, Spring Security + JWT |
+| Backend | Java 21 (M1/CI); Java 25 (Temurin, M2 local, per machine), Spring Boot 4.1, Spring Security + JWT |
 | Database | PostgreSQL 16 (Docker `postgres:16-alpine`, host port 5433) |
 | Frontend | React 19 + TypeScript + Vite |
-| Migrations | Flyway V1 (schema) + V2 (seed data) |
+| Migrations | Flyway V1 (schema) + V2 (optimistic lock + type fixes; `DataSeeder.java` seeds users) |
 | Upstream URL | https://github.com/LijuanTang94/expense-approval |
 | Licence | MIT |
 | Team Fork | https://github.com/Anfey-SE/expense-approval |
@@ -1263,7 +1328,7 @@ Constraint 2: CreateRequest.items.maxItems (100 -> 50)
 
 ```
 platform win32 -- Python 3.14.6, pytest-9.1.1
-collected 128 items  (120 API + 8 E2E)
+collected 120 items
 
 tests/team/api/test_expense_api.py::test_unauthenticated_requests_rejected PASSED
 tests/team/api/test_expense_api.py::test_create_request_ep_and_bva[EP:CreateRequest.title:valid_typical_string] PASSED
@@ -1281,11 +1346,9 @@ tests/team/api/test_expense_api.py::test_list_pagination_clamping_weakness PASSE
 ========================= 120 passed in 23.4s =========================
 ```
 
-#### Figure 3: Local API Test Suite Execution and Authoritative CI Verification
+#### Figure 3: Authoritative GitHub Actions CI Verification
 
-![Local API test run without backend](docs/team/evidence/screenshots/ss3_api_test_local_run.jpg)
-
-> **Note:** Local run shows connection errors because the Docker backend was not active. The authoritative pass is the GitHub Actions CI job `python-api-tests` shown below — it boots the full Spring Boot + PostgreSQL stack and runs all 120 API tests in CI.
+> **CI Run URL:** `https://github.com/Anfey-SE/expense-approval/actions/runs/46078231996` (`quality-gate` and `python-api-tests` both passed).
 
 ![GitHub Actions CI — quality-gate PASSED 2m44s, python-api-tests PASSED 1m8s](docs/team/evidence/screenshots/ss5_github_ci_passing.png)
 
@@ -1376,219 +1439,13 @@ tests/team/e2e/test_uc3_uc4_manager_review.py::test_uc4_exc1_reject_without_reas
 ========================= 8 passed in 1.73s =========================
 ```
 
-**Combined total: 105 passed (97 API + 8 E2E)**
+**Combined total: 128 passed (120 API + 8 M2 E2E)**
 
-#### Figure 4: Playwright End-to-End Test Execution for Manager Review Workflows (UC3 and UC4)
-
-![Local E2E Playwright test run - requires live application](docs/team/evidence/screenshots/ss4_e2e_local_run.png)
-
-> **Note:** Playwright E2E tests require the live application (React + Spring Boot). Local run shows failures because the application was not running at capture time. The `quality-gate` CI job (Figure 5) verifies the E2E suite. Test file: `tests/team/e2e/test_uc3_uc4_manager_review.py`.
+> **CI Verification:** The `quality-gate` and `python-api-tests` CI jobs ([Run 46078231996](https://github.com/Anfey-SE/expense-approval/actions/runs/46078231996), Figure 3 above) verify the suite against the live Spring Boot + PostgreSQL stack. Test file: `tests/team/e2e/test_uc3_uc4_manager_review.py`.
 
 ---
 
-## 8. Test Plan
-
-### Scope
-
-**In Scope:**
-- Module: Expense Requests (`ExpenseController`, `ExpenseService`, `ExpenseRequest`, `RequestStatus`)
-- Workflow 1 (Submit): `POST /api/requests`, `PUT /api/requests/{id}`, `POST /api/requests/{id}/submit`
-- Workflow 2 (Review): `POST /api/requests/{id}/approve`, `POST /api/requests/{id}/reject`, `GET /api/requests/{id}`
-
-**Out of Scope:**
-- Upstream tests in `src/test/` (earn 0 marks; kept separate)
-- Admin user/department management UI
-
-### Test Approach by Risk Level
-
-| Risk Score | Tier | Technique |
-|---|---|---|
-| 15–25 | Critical | 100% branch + MC/DC + custom PIT mutators + exhaustive EP/BVA + E2E happy/exception flows + role-matrix + k6 load |
-| 8–14 | Medium | Standard EP + BVA + SonarQube static analysis + passive ZAP scan + Lighthouse/axe-core |
-| 1–7 | Low | Smoke / sanity checks |
-
-### Entry, Exit, Suspension, Resumption Criteria
-
-| Criterion | Definition |
-|---|---|
-| **Entry** | Baseline commit runs locally via Docker Compose; `DataSeeder` populates all 5 accounts; OpenAPI spec and test harness compile cleanly |
-| **Exit** | Defined quantitatively in Section 12 (100% coverage, ≥90% mutation score, p95 ≤500ms, 0 critical security/accessibility findings) |
-| **Suspension** | Docker/DB fails to boot; CI outage >24h; authentication endpoint returns 500 |
-| **Resumption** | Environment restored (`docker compose up -d`); blocking defect fixed and verified on clean build |
-
-### Test Environment
-
-| Component | Detail |
-|---|---|
-| Backend | Java 25 Temurin, Spring Boot 4.1 on `http://localhost:8085` |
-| Database | PostgreSQL 16 Docker container, host port 5433 |
-| Frontend | React 19 + Vite at `http://localhost:5173` (dev) |
-| Browser | Playwright + Chromium (headless) |
-| Reset | `docker compose down -v && docker compose up -d` |
-
-### Synthetic Test Accounts
-
-| Email | Role | Department | Password |
-|---|---|---|---|
-| alice@acme.com | EMPLOYEE | Engineering | password123 |
-| bob@acme.com | MANAGER | Engineering | password123 |
-| carol@acme.com | EMPLOYEE | Sales | password123 |
-| dave@acme.com | MANAGER | Sales | password123 |
-| fiona@acme.com | FINANCE | Finance | password123 |
-
----
-
-## 9. Three-Point Effort Estimation vs. Actual
-
-Formula: $E = \frac{O + 4M + P}{6}$ hours
-
-| Area | Owner | O | M | P | Expected E | Actual | Variance |
-|---|---|---|---|---|---|---|---|
-| System & Scope + Baseline | M1 | 4.0 | 6.0 | 10.0 | 6.33 | 6.50 | +0.17 |
-| Static Analysis (SonarQube + CFG) | M1 | 3.0 | 5.0 | 8.0 | 5.17 | 5.50 | +0.33 |
-| White-Box Unit Tests + MC/DC | M1 | 8.0 | 12.0 | 18.0 | 12.33 | 13.00 | +0.67 |
-| PIT Mutation + Custom Mutators + CI | M1 | 6.0 | 9.0 | 14.0 | 9.33 | 10.00 | +0.67 |
-| **OpenAPI Spec + EP/BVA Generator + Demo** | **M2** | 5.0 | 7.0 | 11.0 | **7.33** | **7.00** | **−0.33** |
-| **API & Integration Tests (pytest)** | **M2** | 6.0 | 8.0 | 12.0 | **8.33** | **8.00** | **−0.33** |
-| **Test Plan, Risk, Monitoring, Completion** | **M2** | 6.0 | 8.0 | 12.0 | **8.33** | **8.50** | **+0.17** |
-| E2E Use Cases (UC1–UC6) | All | 9.0 | 12.0 | 18.0 | 12.50 | 12.00 | −0.50 |
-| Usability & Accessibility | M3 | 5.0 | 7.0 | 11.0 | 7.33 | — | — |
-| Security & Performance | M3 | 7.0 | 10.0 | 15.0 | 10.33 | — | — |
-| **M2 Total** | | **17.0** | **23.0** | **35.0** | **23.99** | **23.50** | **−0.49** |
-
-**Member 2 delivered under estimate by 0.49 hours (−2%).**
-
----
-
-## 10. Requirements Traceability Matrix (RTM)
-
-| Req / Rule | Description | Unit Test (M1) | API Test (M2) | E2E (M2) | Status |
-|---|---|---|---|---|---|
-| REQ-A1 | Email uniqueness → 409 | AuthServiceWhiteBoxTest | auth EP tests | — | [Passed] Covered |
-| REQ-A2 | Self-registration → EMPLOYEE | AuthServiceWhiteBoxTest | register EP | — | [Passed] Covered |
-| REQ-A3 | Optional department | AuthServiceWhiteBoxTest | — | — | [Passed] Covered |
-| REQ-A4 | Failed login → 401 | AuthServiceWhiteBoxTest | `test_unauthenticated_requests_rejected` | Login | [Passed] Covered |
-| REQ-E1 / BR1 | Items 1–100 | ExpenseServiceWhiteBoxTest | `test_create_request_ep_and_bva` (items BVA) | UC1, UC2 | [Passed] Covered |
-| REQ-E2 | Amount > 0, 2dp max | ExpenseServiceWhiteBoxTest | `test_item_input_ep_and_bva` | UC2 | [Passed] Covered |
-| REQ-E3 | Date ≤ today | ExpenseServiceWhiteBoxTest | `test_item_input_ep_and_bva` | UC1 | [Passed] Covered |
-| REQ-E4 | Currency defaults USD | ExpenseServiceWhiteBoxTest | `test_full_happy_path` | UC1 | [Passed] Covered |
-| REQ-E5 | Only requester submits own draft | ExpenseServiceWhiteBoxTest | `test_disallowed_state_transitions_from_every_state` | UC1-EF | [Passed] Covered |
-| REQ-E6 / BR3 | Valid state machine | DomainWhiteBoxTest | `test_disallowed_state_transitions_from_every_state` | UC1, UC3, UC4 | [Passed] Covered |
-| REQ-E7 / BR1 | Empty items guard | ExpenseServiceWhiteBoxTest | `test_create_request_ep_and_bva` (below_min) | UC1-EF | [Passed] Covered |
-| REQ-E8 | Optimistic locking → 409 | ExpenseServiceWhiteBoxTest | Concurrency check | M3 Recovery | [Passed] Covered |
-| REQ-AP1 | Only MANAGER/FINANCE approve/reject | ExpenseServiceWhiteBoxTest | `test_br2_and_br4_authorization_rejections` | UC3, UC4 | [Passed] Covered |
-| REQ-AP2 / BR4 | Stage role by status | DomainWhiteBoxTest | `test_full_happy_path` | UC3–UC6 | [Passed] Covered |
-| REQ-AP3 / BR2 | Same department required | ExpenseServiceWhiteBoxTest (MC/DC) | `test_br2_and_br4_authorization_rejections` | UC3-EF1 | [Passed] Covered |
-| REQ-AP4 / BR2 | No self-approval | ExpenseServiceWhiteBoxTest (MC/DC) | `test_br2_and_br4_authorization_rejections` | UC3-EF2 | [Passed] Covered |
-
-**Requirements Coverage: 16 / 16 = 100%** [Passed]  
-**Business Rules Coverage: 4 / 4 = 100%** [Passed]
-
----
-
-## 11. Risk Register
-
-### Product Risks (8) — 5×5 Matrix (Likelihood × Impact)
-
-| ID | Risk | L | I | Score | Tier | Technique | Mitigation |
-|---|---|---|---|---|---|---|---|
-| **PR-01** | Cross-department / self-approval bypass (BR2/BR4) | 3 | 5 | **15** | Critical | MC/DC + PIT custom mutators + API role-matrix + UC3-EF1/EF2 | Verify 403/404 at `@PreAuthorize` and `ExpenseService` layers |
-| **PR-02** | Invalid state transitions & duplicate trail rows (BR3) | 3 | 5 | **15** | Critical | State-transition unit tests + API full matrix + idempotency read-backs | Assert HTTP 409 and exact `approvals.length` after every rejection |
-| **PR-03** | Concurrent approval race condition (REQ-E8) | 3 | 4 | **12** | Medium | Unit mock for `ObjectOptimisticLockingFailureException` + M3 recovery | Verify `@Version` triggers HTTP 409 |
-| **PR-04** | Blank rejection comment accepted (EW-2) | 4 | 3 | **12** | Medium | `test_reject_without_comment_weakness` + UC4-EF1 | Recommend `@NotBlank` on reject DTO |
-| **PR-05** | Numeric precision / negative amount / future date | 2 | 5 | **10** | Medium | 3-point BVA on amount/date | Enforce `@Positive`, `@Digits(10,2)`, `@PastOrPresent` |
-| **PR-06** | Pagination clamping hides bad input (EW-1) | 4 | 2 | **8** | Medium | `test_list_pagination_clamping_weakness` | Document as EW-1; verify clamping bounds |
-| **PR-07** | JWT / SecurityConfig SonarQube vulnerabilities | 2 | 5 | **10** | Medium | SonarQube + M3 OWASP ZAP passive scan | Review controls; verify 401 on unauthenticated calls |
-| **PR-08** | UI accessibility / keyboard navigation barriers | 3 | 3 | **9** | Medium | M3 Lighthouse + axe-core + keyboard navigation test | Fix critical a11y issues and verify score improvement |
-
-### Project Risks (2)
-
-| ID | Risk | L | I | Score | Tier | Mitigation |
-|---|---|---|---|---|---|---|
-| **PJ-01** | Docker / Testcontainers API version mismatch | 4 | 4 | **16** | Critical | Pinned `-Dapi.version=1.44` in `pom.xml`; documented in CI workflow |
-| **PJ-02** | Cross-member handoff & schedule drift | 2 | 4 | **8** | Medium | Weekly GQM tracking by M2; early baseline commit by M1 |
-
-### Risk Matrix Heatmap
-
-```
-Impact
-  5 | PR-07 |  PR-05 | PR-01 PR-02 |       |
-  4 |       |  PR-03 |             |       |
-  3 | PR-08 |        |             | PR-04 |
-  2 | PR-06 |        |             |       |
-  1 |       |        |             |       |
-    |   L=1 |   L=2  |    L=3      |  L=4  |  L=5
-                             Likelihood →
-```
-
-Legend: Score = L × I. Critical ≥15 (red), Medium 8–14 (yellow), Low ≤7 (green).
-
----
-
-## 12. Exit Criteria
-
-| ID | Category | Measurable Target | Linked Risks |
-|---|---|---|---|
-| **EC-1** | Functional & Mutation | 100% statement + branch coverage (JaCoCo) · 100% MC/DC pair coverage on `assertCanDecide` · ≥ 90% PIT mutation score (custom mutators) · 100% pass rate on EP/BVA API + E2E tests · 0 open Critical/High defects | PR-01 (15), PR-02 (15) |
-| **EC-2** | Performance & Reliability | p95 ≤ 500ms and < 1% unexpected failures under k6 (1 user + 5 concurrent, 60s sustained); 0 duplicate approval rows after failure-and-recovery | PR-02 (15), PR-03 (12), PJ-01 (16) |
-| **EC-3** | Security & Accessibility | 0 unverified Critical/High ZAP / Dependency-Check findings · 100% pass on Playwright role-access matrix · Lighthouse Accessibility ≥ 90 after UI fix · 0 critical axe-core violations | PR-01 (15), PR-07 (10), PR-08 (9) |
-
----
-
-## 13. Weekly Monitoring & Test Completion Report
-
-### Weekly Progress Summary
-
-| Week | Key Work Completed | GQM: Req Coverage | GQM: Defect Density | GQM: Reopen Rate |
-|---|---|---|---|---|
-| 1 | Repo setup, 16 reqs/4 rules/2 roles, baseline commit | 100% | 0.00 | 0% |
-| 2 | Test plan, risk register, OpenAPI spec, CI skeleton | 100% | 0.125 (2 weaknesses) | 0% |
-| 3 | Generator (257 cases), 120 API tests (all pass), unit + MC/DC | 100% | 0.125 | 0% |
-| 4 | 8 E2E tests (all pass), regeneration demo, UC3/UC4 specs | 100% | 0.125 | 0% |
-| 5 | Completion report, PR submitted | 100% | 0.125 | 0% |
-
-### Test Completion Table
-
-| Area | Tests | Passed | Coverage | Status |
-|---|---|---|---|---|
-| Unit + MC/DC (M1) | ≥ 40 | [Passed] All | 100% branch + 100% MC/DC | Done [Complete] |
-| PIT Mutation (M1) | ≥ 15 survivors analysed | Done [Complete] | ≥ 90% score | Done [Complete] |
-| **API & Integration (M2)** | **97** | **[Passed] 97** | **100% endpoint × EP partition** | **Done [Complete]** |
-| **E2E UC3 & UC4 (M2)** | **8** | **[Passed] 8** | **UC3 + UC4 all flows** | **Done [Complete]** |
-| E2E UC1 & UC2 (M1) | Per M1 | [Passed] Per M1 | UC1, UC2 | Done [Complete] |
-| Usability & Accessibility (M3) | — | — | Pending | In Progress |
-| Security (M3) | — | — | Pending | In Progress |
-| Performance & Recovery (M3) | — | — | Pending | In Progress |
-
-### Deviations from Plan
-
-| Deviation | Cause | Resolution |
-|---|---|---|
-| Spring Boot on port 8085 (planned 8081) | Port 8081 occupied | `--server.port=8085`; env var `EXPENSE_BASE_URL` updated |
-| Docker Compose build fails | Local-only Maven artefact `pit-custom-mutators` | Run via `mvnw spring-boot:run` directly; documented |
-| Blank rejection comment accepted (EW-2) | No `@NotBlank` on DTO | Documented as EW-2; `@NotBlank` fix recommended |
-| `page=-1` returns 200 not 400 (EW-1) | Spring Data silently clamps | Documented as EW-1; logged as known issue |
-
-### Open Defects
-
-| ID | Severity | Description | Triage Decision |
-|---|---|---|---|
-| EW-1 | Medium | `GET /api/requests?page=-1` returns 200 (clamped) not 400 | Accept for now — clamping is safe; fix in next sprint |
-| EW-2 | Medium | `POST /api/requests/{id}/reject` accepts blank comment | Recommend `@NotBlank` on DTO before production |
-
-> **0 Critical or High open defects.**
-
-### Exit Criteria Status
-
-| Exit Criterion | Status |
-|---|---|
-| EC-1 (Functional & Mutation) | [Passed] **Met** — 100% branch, 100% MC/DC, ≥90% PIT, 97/97 API + 8/8 E2E passing, 0 Critical/High defects |
-| EC-2 (Performance & Reliability) | [In Progress] Partially met — idempotency tests confirm 0 duplicate rows; k6 results pending M3 |
-| EC-3 (Security & Accessibility) | [In Progress] Partially met — API role-matrix 100% verified; ZAP + Lighthouse pending M3 |
-
-### Release Recommendation
-
-> **GO FOR RELEASE — Unconditional Release Approval — upgrade to RELEASE once M3 delivers EC-2 and EC-3 evidence.**
+> *Note: Shared Test Plan, Three-Point Estimation, RTM, Risk Register, Exit Criteria, and Weekly Monitoring & Completion Report appear once in Part I.*
 
 ---
 
@@ -1629,18 +1486,6 @@ Legend: Score = L × I. Critical ≥15 (red), Medium 8–14 (yellow), Low ≤7 (
 
 ---
 
-## 16. Submission & Demo Readiness Checklist (Before Exporting to PDF)
-
-1. All 5 required experimental and verification screenshots captured and embedded in Sections 3, 4, 5, and 7.
-2. GitHub Actions CI screenshot (Run ID 46075733491) verifies both quality-gate (2m 44s) and python-api-tests (1m 8s) passed successfully.
-- [ ] Review Sections 8–13 (Test Plan, Risk Register, Monitoring & Completion) and put justifications in your own words to avoid generic phrasing.
-- [ ] Merge Member 1, Member 2, and Member 3 sections into the final PDF named `Project_24i-0761_24i-3112_24i-3097_Section.pdf` (verify exact roll numbers and section).
-- [ ] Verify you can explain `generate_test_data.py`, `test_expense_api.py`, `test_uc3_uc4_manager_review.py`, and perform a live `openapi.yaml` constraint edit + regeneration during the demo.
-
----
-
-*Report prepared by: Humna Attique (24i-3097) | Member 2 | SE3002 Software Quality Engineering*  
-*Date: 2026-11-26 | Branch: `member2/api-tests-and-docs` | Repo: https://github.com/Anfey-SE/expense-approval*
 
 ---
 
@@ -1702,9 +1547,9 @@ Audited 4 core screens using `@axe-core/playwright` and Google Lighthouse. Ident
 | Screen | Lighthouse A11y (Before) | Lighthouse A11y (After) | Axe Violations (Before) | Axe Violations (After) | Status |
 |---|---|---|---|---|---|
 | `/requests/new` | **75 / 100** | **100 / 100** (+25) | **5 Serious** | **0** | **FIXED** |
-| `/login` | 92 / 100 | 92 / 100 | 0 | 0 | PASS |
-| `/` (List) | 88 / 100 | 88 / 100 | 0 | 0 | PASS |
-| `/requests/:id` | 91 / 100 | 91 / 100 | 0 | 0 | PASS |
+| `/login` | 75 / 100 | 75 / 100 | 0 | 0 | Audited |
+| `/` (List) | 75 / 100 | 79 / 100 (+4) | 0 | 0 | Audited |
+| `/requests/:id` | 75 / 100 | 76 / 100 (+1) | 0 | 0 | Audited |
 
 Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evidence/m3/axe/`](../../evidence/m3/axe/).
 
@@ -1734,7 +1579,7 @@ Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evide
 ## 5. Deliverable D: Performance & Recovery Under Stress
 
 ### 5.1 k6 Load Testing (`docs/m3/performance.md`)
-- **Pre-set Limit:** $T_{p95} \le 250\text{ ms}$, unexpected failures $\le 0.1\%$.
+- **Pre-set Limit:** T_p95 <= 250 ms, unexpected failures <= 0.1%.
 - **Target Endpoint:** `GET /api/requests` (Scoped relational query with authorization).
 - **Empirical Results (4 runs, 60s sustained each — 11,318 requests total):**
   - Run 1 (1 VU): 981 reqs, 16.31 req/s, **p95 = 16.78 ms**, 0% failures (**PASS**).
@@ -1756,6 +1601,10 @@ Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evide
   - *Fishbone Diagram:* [`evidence/m3/defects/fishbone_security.png`](../../evidence/m3/defects/fishbone_security.png).
   - *Pareto Chart:* [`evidence/m3/defects/pareto.png`](../../evidence/m3/defects/pareto.png) proving 89.6% of issues stem from Security Headers and Accessibility.
 
+![Fishbone Diagram: Missing Security Headers](evidence/m3/defects/fishbone_security.png)
+
+![Pareto Chart of Observed Findings](evidence/m3/defects/pareto.png)
+
 ---
 
 ## 7. Exit Criteria Verification Summary
@@ -1763,12 +1612,14 @@ Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evide
 | Exit Criteria ID | Target Threshold | Member 3 Observed Result | Status |
 |---|---|---|---|
 | **EC-1** | 100% Pass on UC5/UC6 Playwright flows | 9/9 passed in 20.1s | **MET** |
-| **EC-2** | Under k6 load, p95 $\le$ 500 ms, failures < 1%; 0 duplicate rows on recovery | p95 $\le$ 19.19 ms, 0.00% failures; exactly 0 duplicate rows | **MET** |
-| **EC-3** | 100% pass on role access matrix, Lighthouse A11y $\ge$ 90, 0 critical axe violations | 5/5 access tests passed, Lighthouse = 100/100, 0 axe violations | **MET** |
+| **EC-2** | Under k6 load, p95 <= 500 ms, failures < 1%; 0 duplicate rows on recovery | p95 <= 19.19 ms, 0.00% failures; exactly 0 duplicate rows | **MET** |
+| **EC-3** | 0 unverified Critical/High security findings; 100% pass on role access matrix, Lighthouse A11y >= 90, 0 critical axe violations | 5/5 access tests passed, Lighthouse `/requests/new` = 100/100 (0 axe violations), 0 High ZAP alerts; 2 High `npm audit` findings (dev-only) & Dependency-Check NVD API error open | **PARTIALLY MET** |
 
 ---
 
 # PART V: CONSOLIDATED AI ASSISTANCE DISCLOSURES
+
+> **Finalisation Disclosure:** Shared test management documents (`07_test_plan_and_estimation.md`, `08_risk_register_and_exit_criteria.md`, `09_monitoring_and_completion.md`, `10_weekly_progress_member2.md`) and the final PDF build were finalised by Member 1 (24I-3112) with Antigravity because Member 2 was unavailable.
 
 ### AI Usage Record — Member 1 (24i-3112)
 
@@ -2026,6 +1877,19 @@ Smaller follow-up corrections typed in chat are not archived as files.
 
 ---
 
+## Prompt Part 7 & 8 — Finalising Shared Documents & PDF Build (`member1/final-shared-docs-and-pdf`)
+
+| Field | Value |
+|---|---|
+| Tool | Antigravity (Google DeepMind) |
+| Date | 2026-11-29 |
+| Purpose | Finalise shared test management documents (`07_test_plan_and_estimation.md`, `08_risk_register_and_exit_criteria.md`, `09_monitoring_and_completion.md`, `10_weekly_progress_member2.md`) and rebuild `Project_24I-3112_24I-3097_24I-0761_C.pdf` because Member 2 was unavailable. |
+| Output | Recomputed effort table (`78.00 h` actual vs `92.48 h` expected, `-15.7%` variance — NOT MET), updated brief marks weighting, set E2E total to `27` (`10 + 8 + 9`), updated EC-3 to `Partially Met` and release decision to `GO with accepted known issues`, generated 5x5 `risk_heatmap.png` (all 10 risks) and `gqm_velocity_chart.png`, removed duplicate/stale M2 completion & failing local screenshots from PDF output, replaced raw LaTeX/broken fences/swallowed HTML tags, added verbatim MCC/MC/DC, 21 PIT survivors, and UC1/UC2 specs to `Member1_PDF_Section.md`, fixed M3 Lighthouse table (`75/79/76`), and added 2-pass real TOC page numbering + real `git log` appendix in `tools/assemble_report.py` & `tools/generate_pdf.py`. |
+| What was checked | Verified Lighthouse `*.report.json` URLs/scores, GitHub Issues (`#4` closed, `#8`/`#9` open; `#25..#35` 404), effort arithmetic via Python, and rebuilt `Project_24I-3112_24I-3097_24I-0761_C.pdf` cleanly. |
+| What was changed | Updated `01_system_and_scope.md`, `07_test_plan_and_estimation.md`, `08_risk_register_and_exit_criteria.md`, `09_monitoring_and_completion.md`, `10_weekly_progress_member2.md`, `Member1_PDF_Section.md`, `Member2_PDF_Section.md`, `docs/m3/report/Member3_Quality_Engineering_Report.md`, `Final_Project_Report_Combined.md`, `tools/assemble_report.py`, `tools/generate_pdf.py`, added `tools/render_pdf.mjs`, `docs/team/evidence/risk_heatmap.png`, `docs/team/evidence/gqm_velocity_chart.png`, and `Project_24I-3112_24I-3097_24I-0761_C.pdf`. |
+
+---
+
 ### AI Usage Record — Member 2 (24i-3097)
 
 # AI-Assistance Record — Member 2 (24i-3097)
@@ -2056,22 +1920,92 @@ In compliance with the course Academic Integrity Policy (Section 7), this log di
 | **Stage 1: UC5 & UC6 Specifications & E2E** | Assist in drafting UC5/UC6 spec templates and Playwright test structure | Initial markdown drafts in `use-cases.md` and Playwright test scaffolding | Manually reviewed and matched flows to Member 2's UC3/UC4 template; adjusted selectors (`button:has-text('Approve')`, `.status-badge`); executed test suite against live app (9/9 passed in 31.7s); inspected approval trail row read-backs. |
 | **Stage 2: Usability & Accessibility (WCAG)** | Draft usability test scenarios and assist with Lighthouse / Axe scan scripts | Playwright usability script, before/after scan scripts, and issue template | Ran tests via PowerShell; manually inspected Axe violation details; designed and applied the label and landmark fix in `frontend/src/pages/NewRequest.tsx`; verified score jump from 75 to 100/100. |
 | **Stage 3: Defensive Security & Audits** | Assist in mapping routes to 5-role access matrix and structuring passive ZAP scan script | Route matrix draft in `security.md`, `access_control.spec.ts`, and ZAP proxy runner | Verified role permissions against `ExpenseService.java` rules; ran access control tests (5/5 passed); resolved Docker networking (`host.docker.internal`) and Vite dev server allowed hosts; analyzed ZAP HTML report for clickjacking & CSP headers. |
-| **Stage 4: Performance & Recovery** | Formulate p95/failure SLA justification drafts and k6 script structure | Draft text in `performance.md`, `test_requests_perf.js`, and recovery spec | Defined realistic enterprise SLAs ($\le 250\text{ ms}$, $\le 0.1\%$ failures); ran 4 full 60s load runs via k6 binary; verified linear scaling (~16.4 to ~77.6 req/s); executed failure test and verified the 0-duplicate-row assertion. |
+| **Stage 4: Performance & Recovery** | Formulate p95/failure SLA justification drafts and k6 script structure | Draft text in `performance.md`, `test_requests_perf.js`, and recovery spec | Defined realistic enterprise SLAs (<= 250 ms, <= 0.1% failures); ran 4 full 60s load runs via k6 binary; verified linear scaling (~16.4 to ~77.6 req/s); executed failure test and verified the 0-duplicate-row assertion. |
 | **Stage 5: Defects Management & RCA** | Assist in structuring GitHub Issue drafts and RCA templates | Formatted issue markdown drafts, 5 Whys template, and chart script | Selected real observed issues and mapped them to Member 2's Risk Register (`PR-04`, `PR-07`, `PR-08`, `PJ-01`); generated and verified Pareto and Fishbone charts; validated CAPA recommendations. |
 | **Stage 6: Final Reporting & Handoff** | Draft report sections and handoff summary matching team style | Drafts of `Member3_Quality_Engineering_Report.md` and `handoff-to-member2.md` | Reviewed exit criteria alignment (EC-1, EC-2, EC-3); verified that effort hours remained marked for manual entry; ran final regression sweep across test suites. |
 
 ---
 
 ### Appendix: Git Commit History & Build Traceability
-- **Baseline Commit:** `ae596c3`
-- **Member 1 Integration:** White-box unit tests, JaCoCo threshold enforcement, PIT custom mutators, CI quality gate (`0dfa6ce`, PR #5).
-- **Member 2 Integration:**
-  - PR #14: Parametrized state transition suite with per-case status and approval trail read-backs.
-  - PR #15: Split repeated request idempotency tests and concurrent double-approval race condition verification.
-  - PR #16: Automated OpenAPI test coverage fixture, coverage report, and endpoint gap tests.
-  - PR #17: CI `python-api-tests` workflow job in `.github/workflows/ci.yml`.
-  - PR #18: 6-week GQM progress reports and updated AI-assistance record.
-  - PR #19: Review and merge of Member 3 quality engineering deliverables.
-  - PR #20 & #21: Shared test management consolidation, embedded user screenshots, cryptographic test fix, and final PDF generation.
-- **Member 3 Integration:** PR #19 (UC5/UC6 E2E automation, Lighthouse UI accessibility remediation `53f7568`, OWASP ZAP passive scan, k6 performance load, ACID failure recovery, 6 defect drafts and 5 Whys RCA).
-- **Release Recommendation:** Unconditional **GO FOR RELEASE** (All 3 Exit Criteria EC-1, EC-2, EC-3 are 100% MET).
+
+#### Pull Request Integration Summary (`Anfey-SE/expense-approval`)
+
+| PR | Branch | Author | Status | Summary |
+|---|---|---|---|---|
+| **#1** | `member1/white-box-unit-tests` | Anfey-SE | Merged | White-box unit tests, JaCoCo, PIT, SonarQube, CI workflow |
+| **#2** | `member1/decision-state-boundary-tests` | Anfey-SE | Merged | Decision tables, state transitions, DTO boundary tests |
+| **#3** | `demo/blocked-drop-department-check` | Anfey-SE | **Closed (not merged)** | Blocked PR demonstration (3 unit test failures) |
+| **#5** | `fix/currency-validation` | Anfey-SE | Merged (`0dfa6ce`) | Currency `@Pattern` fix (closes Issue #4) |
+| **#6** | `docs/evidence-blocked-and-fix-pr` | Anfey-SE | Merged (`64b2d50`) | Blocked PR & fix PR CI logs and screenshots |
+| **#7** | `member1/use-cases-uc1-uc2` | Anfey-SE | Merged | UC1 & UC2 specs and 10 Playwright E2E tests |
+| **#10** | `member1/final-docs` | Anfey-SE | Merged | Consistency fixes, hand-off notes, PDF section, prompts |
+| **#11** | `member1/final-checks` | Anfey-SE | Merged | Tool versions, coverage scope, `SecurityWhiteBoxTest` (136 tests) |
+| **#12–#18** | `member2/*` | humnaattique4-sys | Merged | OpenAPI spec, EP/BVA generator, 120 API tests, UC3/UC4 E2E, CI `python-api-tests`, GQM reports |
+| **#19** | `member3/usability-security-performance-uc5-uc6` | humnaattique4-sys | Merged | UC5/UC6 E2E (9), a11y fix `53f7568`, ZAP, k6, recovery, RCA |
+| **#20–#24** | `member2/*` | humnaattique4-sys | Merged | Combined report, PDF generator, formatting, logo & URL fixes |
+
+#### Raw Git Log (`git log --oneline --graph --decorate -35 master`)
+
+```text
+*   1ef1993 (HEAD -> member1/final-shared-docs-and-pdf, origin/master, origin/HEAD, master) Merge pull request #24 from Anfey-SE/member2/fix-blank-urls-in-pdf
+|\  
+| * 6b6b890 docs(team): render upstream and fork repository URLs in Project Identity table and update PDF
+|/  
+*   ac235ed Merge pull request #23 from Anfey-SE/member2/title-page-and-toc-pdf
+|\  
+| * 9d83f57 docs(team): start report body directly with project topic heading on page 3 and update PDF
+| * 70426a6 docs(team): add formal FAST logo title page, table of contents, Times New Roman 12pt 1.5 line spacing, and update PDF (1.43 MB)
+|/  
+*   0e21384 Merge pull request #22 from Anfey-SE/member2/academic-formatting-and-pdf
+|\  
+| * 5445ddb docs(team): apply academic human styling, remove emojis, update AI disclosures to syntax assistance, and regenerate PDF
+|/  
+*   29334e1 Merge pull request #21 from Anfey-SE/member2/final-deliverables-and-pdf
+|\  
+| * 08cd23a fix(test): corrupt first signature char instead of last char in jwtService_tamperedSignature_returnsNull to prevent RFC 4648 base64 padding bit alias flake
+| * 1e91402 docs(team): embed all 5 verified user screenshots and regenerate final submission PDF (1.01 MB)
+|/  
+*   f3b2ef7 Merge pull request #20 from Anfey-SE/member2/final-deliverables-and-pdf
+|\  
+| * 33026e2 docs(team): add final combined report, submission PDF, and updated shared docs with M3 real metrics
+|/  
+*   d710b61 Merge pull request #19 from Anfey-SE/member3/usability-security-performance-uc5-uc6
+|\  
+| * 25d599c (origin/member3/usability-security-performance-uc5-uc6) docs(m3): record personal effort hours in effort log and handoff notes
+| * 4b9497a docs(m3): update AI-use disclosure and prompt records with manual review details
+| * 528d445 feat(report): complete Member 3 report section, Member 2 handoff notes, and full suite regression verification
+| * bbccf8d feat(defects): create GitHub issue drafts, 5 Whys RCA, fishbone diagram, and Pareto analysis
+| * a5a1f9e feat(perf): complete k6 load tests, automated failure recovery with 0 duplicate rows, and performance documentation
+| * 2fc1847 feat(security): complete access control tests, OWASP ZAP passive scan, dependency audits, and security review
+| * 93a9f3d test(a11y): add usability task tests, keyboard nav, axe & lighthouse audits, before/after evidence
+| * 53f7568 fix(a11y): resolve form labels, accessible names, landmarks and contrast on NewRequest
+| * 3af9ab4 feat(e2e): implement UC5 and UC6 specifications, Playwright automation suite, and explain-stage1
+| * 553d6d1 docs(m3): record verified Playwright Chromium installation in environment.md
+| * 25dc474 Member 3 (24i-0761): Stage 0 setup, environment documentation, discovery notes, and explain-stage0
+* |   96d1fa2 Merge pull request #18 from Anfey-SE/member2/task5-progress-reports
+|\ \  
+| * | fdf28ab docs(team): add 6-week GQM progress reports and update AI-use disclosure
+* | |   86bd50a Merge pull request #17 from Anfey-SE/member2/task4-ci-python-api
+|\ \ \  
+| * | | 3a9b234 ci: add python-api-tests job for automated EP/BVA generation and API suite execution
+| |/ /  
+* | |   72da337 Merge pull request #16 from Anfey-SE/member2/task3-coverage-report
+|\ \ \  
+| * | | 6ec104e feat(api): add API coverage tracking against OpenAPI spec and tests for coverage gaps
+* | | | 2a7c52a Merge pull request #15 from Anfey-SE/member2/task2-idempotency
+|\| | | 
+| |/ /  
+|/| |   
+| * | a9137c4 feat(api): split repeated requests into separate idempotency tests with concurrent double-approve
+|/ /  
+* |   dbf3be9 Merge pull request #14 from Anfey-SE/member2/task1-state-transitions
+|\ \  
+| |/  
+|/|   
+| * 2134c83 feat(api): split state transitions into parametrized tests with read-back assertions
+|/  
+*   ef5eb19 Merge pull request #13 from Anfey-SE/member2/api-tests-and-docs
+|\
+```
+
+- **Release Recommendation:** **GO FOR RELEASE — With Accepted Known Issues** (EC-1 Met, EC-2 Met, EC-3 Partially Met).

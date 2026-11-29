@@ -12,13 +12,13 @@
 
 ## 2. Installation and Start-up Commands
 
-All commands verified on Windows 11, Java 21.0.13.1 (Eclipse Temurin), Docker 29.8.1.
+All commands verified on Windows 11, Java 21.0.13.1 (Eclipse Temurin), Docker 29.9.3 (29.8.1 at baseline).
 
 ```bash
 # 1. Start the database (PostgreSQL 16-alpine via Testcontainers-managed compose)
 docker compose up -d db
 
-# 2. Start the backend (Spring Boot dev server on port 8080 by default)
+# 2. Start the backend (Spring Boot dev server on port 8081 by default)
 ./mvnw spring-boot:run
 
 # 3. Start the React frontend (port 5173 by default)

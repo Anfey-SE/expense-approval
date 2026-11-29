@@ -35,6 +35,30 @@ Evidence: [`docs/team/03_mcdc_and_cfg.md`](03_mcdc_and_cfg.md), [`docs/team/evid
   Evidence: [`docs/team/10_coverage_scope.md`](10_coverage_scope.md), [`docs/team/evidence/06_team_only_clean_jacoco.txt`](evidence/06_team_only_clean_jacoco.txt).
 - **MCC & MC/DC (`assertCanDecide`)**: 7 feasible condition combinations (short-circuit `if` chain prevents reaching later guards when earlier ones throw) and full MC/DC independence pairs for D1, D2, D3-A, D3-B, and D4 mapped to `ExpenseServiceWhiteBoxTest`.
   Evidence: [`docs/team/03_mcdc_and_cfg.md`](03_mcdc_and_cfg.md), [`docs/team/05_decision_tables.md`](05_decision_tables.md), [`docs/team/06_state_transitions.md`](06_state_transitions.md).
+
+#### Full MCC Table for `ExpenseService.assertCanDecide` (from `03_mcdc_and_cfg.md` L152–167)
+
+| Row | D1 | D2 | A | B | D4 | Outcome | Feasible? | Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | T | — | — | — | — | NOT_PENDING | Yes | D1 true -> exit N2; D2/A/B/D4 not evaluated |
+| 2 | F | T | — | — | — | Role 403 | Yes | D2 true -> exit N4 |
+| 3 | F | F | T | T | — | Dept 403 | Yes | D3=A && B (B is `!dept.equals(myDept)`, so B=T means different dept) |
+| 4 | F | F | T | F | T | Self 403 | Yes | D3=F (A=T,B=F -> same dept), D4=T |
+| 5 | F | F | T | F | F | Allow | Yes | D3=F, D4=F -> normal return |
+| 6 | F | F | F | — | T | Self 403 | Yes | A=F (FINANCE) -> D3 short-circuits to false; D4=T |
+| 7 | F | F | F | — | F | Allow | Yes | A=F, D4=F -> normal return |
+| 8 | F | F | T | — | — | — | Infeasible | A=T means needed=MANAGER; D2=F means me.role=MANAGER; B must be evaluated |
+| — | F | F | F | T | — | — | Infeasible | A=F short-circuits; B is never read |
+
+#### MC/DC Independence Pairs Summary (`03_mcdc_and_cfg.md` L241–247)
+
+| Condition | True-case test method(s) | False-case test method(s) |
+|---|---|---|
+| D1 (`needed==null`) | `approve_statusAwaitingNobody_isNotPending_D1` (x3 statuses) | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
+| D2 (`role mismatch`) | `approve_employeeOnSubmitted_wrongRole_D2`, `approve_managerOnManagerApproved_wrongRole_D2` | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
+| A (`needed==MANAGER`) | `approve_managerOtherDepartment_isForbidden_D3_BtoTrue` | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
+| B (`!dept.equals(myDept)`) | `approve_managerOtherDepartment_isForbidden_D3_BtoTrue` | `approve_managerSameDepartment_isAllowed_D3_BtoFalse` |
+| D4 (`self-decision`) | `approve_managerOnOwnRequest_isForbidden_D4_true`, `approve_financeOnOwnRequest_isForbidden_D4_true` | `approve_financeOnRequestFromAnotherDepartment_isAllowed_D3_A_false` |
 - **Unit suite total**: **136** team tests (`DomainWhiteBoxTest`: 15, `AuthServiceWhiteBoxTest`: 11, `ExpenseServiceWhiteBoxTest`: 53, `ExpenseDtosValidationWhiteBoxTest`: 46, `SecurityWhiteBoxTest`: 11); **168** total tests with upstream suite (`125` / `157` historically at PR #5).
   Evidence: [`docs/team/10_coverage_scope.md`](10_coverage_scope.md), [`docs/team/evidence/12_fix_pr_after_logs.zip`](evidence/12_fix_pr_after_logs.zip).
 
@@ -48,6 +72,32 @@ Evidence: [`docs/team/03_mcdc_and_cfg.md`](03_mcdc_and_cfg.md), [`docs/team/evid
   2. `SWAP_APPROVER_ROLE` (BR3/BR4): swaps `Role.MANAGER` and `Role.FINANCE` in `RequestStatus.approverRole()` (**2/2 killed**).
 - **Surviving mutants**: **21** survivors/no-coverage mutants were analysed in the extended run (`ALL` + custom): **16** were killed by new assertion-strengthening tests, and **5** remain equivalent/unreachable (1 in `DEFAULTS`: `setStatus(DRAFT)` redundant with field default; plus Hibernate lazy-touch `.size()` and `javac` `MatchException` switch defaults). See [`docs/team/04_mutation_testing.md`](04_mutation_testing.md) for the full survivor table.
   Evidence: [`docs/team/04_mutation_testing.md`](04_mutation_testing.md), [`docs/team/evidence/07_pit_defaults_custom_after_run.txt`](evidence/07_pit_defaults_custom_after_run.txt), [`docs/team/evidence/07_pit_all_custom_after_run.txt`](evidence/07_pit_all_custom_after_run.txt).
+
+#### Analysed Non-Killed Mutants (`ALL` + custom, from `04_mutation_testing.md` L122–146)
+
+| # | Class & Method | Line | PIT Status | Mutator | Classification | Reason |
+|---:|---|---:|---|---|---|---|
+| 1 | `ExpenseService.list` | 82 | `NO_COVERAGE` | `ConstructorCallMutator` | Equivalent in practice | `javac` unreachable enum switch default (`MatchException`) |
+| 2 | `ExpenseService.assertCanView` | 187 | `NO_COVERAGE` | `ConstructorCallMutator` | Equivalent in practice | `javac` unreachable enum switch default (`MatchException`) |
+| 3 | `ExpenseService.create` | 53 | `SURVIVED` | `VoidMethodCallMutator` | Equivalent | `ExpenseRequest.java:69` defaults `status = DRAFT` |
+| 4 | `ExpenseService.get` | 95 | `SURVIVED` | `NonVoidMethodCallMutator` | Equivalent in practice | `RequestDetail.of(r)` already reads `items` in tx |
+| 5 | `ExpenseService.get` | 96 | `SURVIVED` | `NonVoidMethodCallMutator` | Equivalent in practice | `RequestDetail.of(r)` already reads `approvals` in tx |
+| 6 | `ExpenseService.create` | 50 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `d.title()` not asserted (killed by `create_copiesTitleAndAllItemFields`) |
+| 7 | `ExpenseService.create` | 50 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setTitle` not asserted (killed by `create_copiesTitleAndAllItemFields`) |
+| 8 | `ExpenseService.toItem` | 64 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `item.description()` not asserted (killed) |
+| 9 | `ExpenseService.toItem` | 64 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setDescription` not asserted (killed) |
+| 10 | `ExpenseService.toItem` | 65 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `item.category()` not asserted (killed) |
+| 11 | `ExpenseService.toItem` | 65 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setCategory` not asserted (killed) |
+| 12 | `ExpenseService.toItem` | 70 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `item.incurredOn()` not asserted (killed) |
+| 13 | `ExpenseService.toItem` | 70 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setIncurredOn` not asserted (killed) |
+| 14 | `ExpenseService.transition` | 199 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `a.getRequest()` not asserted (killed by `approve_setsApprovalRequestBackReference`) |
+| 15 | `AuthService.register` | 56 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `email` not asserted (killed by `register_persistsEmailAndFullName`) |
+| 16 | `AuthService.register` | 56 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setEmail` not asserted (killed) |
+| 17 | `AuthService.register` | 58 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | `fullName` not asserted (killed) |
+| 18 | `AuthService.register` | 58 | `SURVIVED` | `VoidMethodCallMutator` | Weak assertion | `setFullName` not asserted (killed) |
+| 19 | `AuthService.login` | 71 | `SURVIVED` | `ConstructorCallMutator` | Weak assertion | Auth token arg not captured (killed by `login_passesEmailAndPasswordToAuthenticationManager`) |
+| 20 | `AuthService.login` | 71 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | Principal email not asserted (killed) |
+| 21 | `AuthService.login` | 71 | `SURVIVED` | `NonVoidMethodCallMutator` | Weak assertion | Credentials password not asserted (killed) |
 
 ---
 
@@ -84,6 +134,21 @@ Evidence: [`docs/team/uc/UC1_submit_draft.md`](uc/UC1_submit_draft.md), [`docs/t
 | UC2 Create | A2 | `UC2_A2_remove_button_disabled` | `uc2-create.spec.ts` L105–108 (`page.goto("/")`, absent from list) | Passed (2/2 runs) |
 | UC2 Create | E1 | `UC2_E1_blank_title` | `uc2-create.spec.ts` L128–131 (`page.goto("/")`, absent from list) | Passed (2/2 runs) |
 | UC2 Create | E2 | `UC2_E2_invalid_currency` | `uc2-create.spec.ts` L153–156 (`page.goto("/")`, absent from list) | Passed (2/2 runs); failed when `@Pattern` removed |
+
+#### UC1 & UC2 Specifications Summary (from `UC1_submit_draft.md` & `UC2_create_draft.md`)
+
+- **UC1 — Employee submits a draft for approval** (Actor: Employee `alice@acme.com`):
+  - **Preconditions:** (1) Employee is logged in. (2) A `DRAFT` expense request exists, owned by the employee, with >= 1 line item.
+  - **Postconditions:** (1) Status is `SUBMITTED` (UI + reload). (2) Approval trail has a `SUBMIT` row (`draft -> submitted`). (3) `"Submit for approval"` button is no longer visible.
+  - **Main Flow (`UC1_M`):** Create draft with 1 item -> click `"Submit for approval"` -> status becomes `submitted`, trail shows `SUBMIT`.
+  - **Alternative Flows:** `UC1_A1` (submit draft with 3 items from Travel, Meals, Supplies; verify total & trail); `UC1_A2` (create draft and do not submit; status `draft`, button visible, trail `"Not submitted yet."`).
+  - **Exception Flows:** `UC1_E1` (`"Submit for approval"` button disappears after submit and stays gone on reload); `UC1_E2` (Carol `carol@acme.com` opens Alice's request URL -> `"Request not found"`, absent from Carol's list).
+- **UC2 — Employee creates a draft with line items** (Actor: Employee `alice@acme.com`):
+  - **Preconditions:** (1) Employee is logged in.
+  - **Postconditions:** (1) New request exists with status `DRAFT`. (2) Redirected to `/requests/{id}`. (3) Title, description, currency, items, and total match submitted values.
+  - **Main Flow (`UC2_M`):** Click `"New request"`, fill 1 item, click `"Create draft"` -> lands on `/requests/{id}` with `draft` and matching total.
+  - **Alternative Flows:** `UC2_A1` (add 3 items, remove middle item via `✕`, verify live Total updates `USD 100.00 -> USD 70.00`); `UC2_A2` (`✕` Remove button is disabled when only 1 item remains).
+  - **Exception Flows:** `UC2_E1` (blank title blocked by HTML5 `required`, nothing created); `UC2_E2` (currency `"123"` rejected by server `@Pattern`, `.error` shows `"Request validation failed"`, nothing created).
 
 ---
 

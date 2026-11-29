@@ -53,9 +53,9 @@ Audited 4 core screens using `@axe-core/playwright` and Google Lighthouse. Ident
 | Screen | Lighthouse A11y (Before) | Lighthouse A11y (After) | Axe Violations (Before) | Axe Violations (After) | Status |
 |---|---|---|---|---|---|
 | `/requests/new` | **75 / 100** | **100 / 100** (+25) | **5 Serious** | **0** | **FIXED** |
-| `/login` | 92 / 100 | 92 / 100 | 0 | 0 | PASS |
-| `/` (List) | 88 / 100 | 88 / 100 | 0 | 0 | PASS |
-| `/requests/:id` | 91 / 100 | 91 / 100 | 0 | 0 | PASS |
+| `/login` | 75 / 100 | 75 / 100 | 0 | 0 | Audited |
+| `/` (List) | 75 / 100 | 79 / 100 (+4) | 0 | 0 | Audited |
+| `/requests/:id` | 75 / 100 | 76 / 100 (+1) | 0 | 0 | Audited |
 
 Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evidence/m3/axe/`](../../evidence/m3/axe/).
 
@@ -85,7 +85,7 @@ Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evide
 ## 5. Deliverable D: Performance & Recovery Under Stress
 
 ### 5.1 k6 Load Testing (`docs/m3/performance.md`)
-- **Pre-set Limit:** $T_{p95} \le 250\text{ ms}$, unexpected failures $\le 0.1\%$.
+- **Pre-set Limit:** T_p95 <= 250 ms, unexpected failures <= 0.1%.
 - **Target Endpoint:** `GET /api/requests` (Scoped relational query with authorization).
 - **Empirical Results (4 runs, 60s sustained each — 11,318 requests total):**
   - Run 1 (1 VU): 981 reqs, 16.31 req/s, **p95 = 16.78 ms**, 0% failures (**PASS**).
@@ -107,6 +107,10 @@ Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evide
   - *Fishbone Diagram:* [`evidence/m3/defects/fishbone_security.png`](../../evidence/m3/defects/fishbone_security.png).
   - *Pareto Chart:* [`evidence/m3/defects/pareto.png`](../../evidence/m3/defects/pareto.png) proving 89.6% of issues stem from Security Headers and Accessibility.
 
+![Fishbone Diagram: Missing Security Headers](evidence/m3/defects/fishbone_security.png)
+
+![Pareto Chart of Observed Findings](evidence/m3/defects/pareto.png)
+
 ---
 
 ## 7. Exit Criteria Verification Summary
@@ -114,5 +118,5 @@ Evidence: [`evidence/m3/lighthouse/`](../../evidence/m3/lighthouse/) and [`evide
 | Exit Criteria ID | Target Threshold | Member 3 Observed Result | Status |
 |---|---|---|---|
 | **EC-1** | 100% Pass on UC5/UC6 Playwright flows | 9/9 passed in 20.1s | **MET** |
-| **EC-2** | Under k6 load, p95 $\le$ 500 ms, failures < 1%; 0 duplicate rows on recovery | p95 $\le$ 19.19 ms, 0.00% failures; exactly 0 duplicate rows | **MET** |
-| **EC-3** | 100% pass on role access matrix, Lighthouse A11y $\ge$ 90, 0 critical axe violations | 5/5 access tests passed, Lighthouse = 100/100, 0 axe violations | **MET** |
+| **EC-2** | Under k6 load, p95 <= 500 ms, failures < 1%; 0 duplicate rows on recovery | p95 <= 19.19 ms, 0.00% failures; exactly 0 duplicate rows | **MET** |
+| **EC-3** | 0 unverified Critical/High security findings; 100% pass on role access matrix, Lighthouse A11y >= 90, 0 critical axe violations | 5/5 access tests passed, Lighthouse `/requests/new` = 100/100 (0 axe violations), 0 High ZAP alerts; 2 High `npm audit` findings (dev-only) & Dependency-Check NVD API error open | **PARTIALLY MET** |

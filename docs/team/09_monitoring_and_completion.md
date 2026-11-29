@@ -116,10 +116,10 @@
 | **Defect Density** | Total defects (EW-1, EW-2) / Total requirements (16) | **0.125** | ≤ 0.5 |
 | **Requirements Coverage** | Requirements traced to ≥ 1 automated test / Total requirements | **100%** (16 / 16) | 100% |
 | **API Test Pass Rate** | API tests passing / Total API tests | **100%** (120 / 120) | 100% |
-| **E2E Test Pass Rate** | E2E tests passing / Total E2E tests (M1 + M2 + M3) | **100%** (25 / 25) | 100% |
-| **Mutation Score** | Killed mutants / Total non-equivalent mutants (PIT) | **≥ 90%** (M1 PIT run) | ≥ 90% |
-| **Defect Reopen Rate** | Reopened defects / Total closed defects | **0%** (0 reopened) | ≤ 10% |
-| **Estimation Variance (Overall)** | Actual − Expected effort (M1 + M2 + M3) | **−7.31 h (−8.1%)** (82.50 vs 89.81 h) | ±10% |
+| **E2E Test Pass Rate** | E2E tests passing / Total E2E tests (M1 + M2 + M3) | **100%** (27 / 27: M1 10, M2 8, M3 9) | 100% |
+| **Mutation Score** | Killed mutants / Total non-equivalent mutants (PIT) | **99%** (81 / 82 in DEFAULTS+custom) | >= 90% |
+| **Defect Reopen Rate** | Reopened defects / Total closed defects | **0%** (0 reopened) | <= 10% |
+| **Estimation Variance (Overall)** | Actual - Expected effort (M1 + M2 + M3) | **-14.48 h (-15.7%)** (78.00 vs 92.48 h) — **NOT MET** | ±10% |
 
 ---
 
@@ -129,12 +129,12 @@
 
 | Test Area | Scope | Tests Written | Tests Passing | Coverage |
 |---|---|---|---|---|
-| **Unit (M1)** | Business logic classes: `ExpenseService`, `AuthService`, domain model | ≥ 40 test cases | [Passed] All pass | 100% statement + branch (JaCoCo) |
-| **MC/DC (M1)** | `assertCanDecide` condition matrix | Full MC/DC pair set for all 3 Boolean conditions | [Passed] Complete | 100% MC/DC |
-| **PIT Mutation (M1)** | Business-rule module + 2 custom mutators | ≥ 15 surviving mutants analysed; killable ones killed | Done [Complete] | ≥ 90% mutation score |
-| **API & Integration (M2)** | All 11 `/api/auth/*` and `/api/requests/*` endpoints, EP + BVA + state + role + idempotency | **120** | [Passed] 120 / 120 | 100% endpoint × method × EP partition |
+| **Unit (M1)** | 6 scoped classes (`ExpenseService`, `AuthService`, `RequestStatus`, `ExpenseRequest`, `JwtService`, `AppUserPrincipal`) + DTO validation | **136** (`*WhiteBoxTest`) | [Passed] 136 / 136 | 100% line & branch on 6 scoped classes (JaCoCo) |
+| **MC/DC (M1)** | `assertCanDecide` condition matrix | Full MC/DC pair set (7 reachable paths) | [Passed] Complete | 100% MC/DC |
+| **PIT Mutation (M1)** | Business-rule module + 2 custom mutators | 21 survivors analysed in `ALL+custom` (16 killed, 5 equiv) | [Passed] **81 / 82 (99%)** | 99% mutation score (`DEFAULTS+custom`) |
+| **API & Integration (M2)** | `/api/auth/*` and `/api/requests/*` endpoints (10 implemented; 11 in `openapi.yaml`), EP + BVA + state + role + idempotency | **120** | [Passed] 120 / 120 | 100% endpoint × method × EP partition |
 | **E2E UC3 & UC4 (M2)** | Manager review — approve / reject + alt + exception flows | **8** | [Passed] 8 / 8 | 2 UCs × (happy + 2 alt + 2 exc) |
-| **E2E UC1 & UC2 (M1)** | Employee submit workflow | **8** | [Passed] 8 / 8 | UC1, UC2 complete |
+| **E2E UC1 & UC2 (M1)** | Employee submit & create workflows | **10** | [Passed] 10 / 10 | UC1 (5 flows) + UC2 (5 flows) |
 | **E2E UC5 & UC6 (M3)** | Finance approve / reject | **9** | [Passed] 9 / 9 | 100% pass (20.1s runtime) |
 | **Usability & Accessibility (M3)** | Lighthouse + axe-core on key screens; keyboard navigation | **3** Playwright + audits | [Passed] All pass | Lighthouse 100/100, 0 axe serious violations |
 | **Security (M3)** | OWASP ZAP passive scan + Dependency-Check / npm audit + role-access matrix | **5** Playwright + audits | [Passed] All pass | 5/5 role access passed, 0 High ZAP alerts |
@@ -158,9 +158,12 @@
 | ID | Severity | Priority | Status | Description | Triage Decision |
 |---|---|---|---|---|---|
 | **EW-1** | Medium | P3 | Open | `GET /api/requests?page=-1&size=0` returns HTTP 200 (clamped) instead of HTTP 400 | Accept for now — clamping is safe; fix in next sprint |
-| **EW-2** | Medium | P2 | Open | `POST /api/requests/{id}/reject` accepts blank/null comment, leaving employees without actionable feedback | Recommend `@NotBlank` on DTO; patch before production |
-
-> **No Critical or High open defects.** Both open defects are Medium severity.
+| **EW-2 / M3 Issue #05** | Medium | P2 | Open | `POST /api/requests/{id}/reject` accepts blank/null comment, leaving employees without actionable feedback | Recommend `@NotBlank` on DTO; patch before production |
+| **GitHub Issue #8** | Minor (UX) | P3 | Open | `NewRequest.tsx` displays generic `"Request validation failed"` instead of field-level `"currency must be 3 letters"` | Accepted for release; fix in UI validation handler |
+| **GitHub Issue #9** | Observation | — | Open | `PUT /api/requests/{id}` exists in `ExpenseController.java`, but no edit form exists in the React UI | Documented observation; API covered by Member 2 |
+| **M3 `npm audit` (2 High) / Issue #04** | High (dev only) | P1 | Open | `vite` (8.2.0–8.2.2) & `source-map-js` (1.0.0–1.2.1) advisories in frontend dev bundler | Triaged by M3 as dev-server only (production serves static assets); upgrade `vite` & `source-map-js` |
+| **M3 Issue #02 & #03** | Major / Medium | P1/P2 | Open | Missing anti-clickjacking (`X-Frame-Options`) and CSP headers in ZAP passive scan | Configure Spring Security headers in next hardening sprint |
+| **M3 Issue #06** | Low / Operational | P3 | Open | OWASP Dependency-Check Maven build failed without `NVD_API_KEY` | Configure `NVD_API_KEY` secret in CI |
 
 ---
 
@@ -185,23 +188,22 @@
 
 | Exit Criterion | Target | Current Status | Met? |
 |---|---|---|---|
-| **EC-1 — Functional & Mutation Quality** | 100% branch coverage (JaCoCo) · 100% MC/DC · ≥ 90% PIT score · 100% EP/BVA + E2E pass · 0 open Critical/High defects | 100% branch (M1) · 100% MC/DC (M1) · ≥ 90% PIT (M1) · 120/120 API + 25/25 E2E (M1: 8, M2: 8, M3: 9) · 0 Critical/High defects | [Passed] **Met** |
-| **EC-2 — Performance & Reliability** | p95 ≤ 500 ms · < 1% unexpected failures · 0 duplicate approval rows after recovery | 4 k6 runs (11,318 reqs, 0.00% fail, p95 <= 19.19 ms) · failure recovery passed with exactly 0 duplicate rows | [Passed] **Met** |
-| **EC-3 — Security & Accessibility** | 0 unverified Critical/High ZAP / Dependency-Check findings · 100% role-access matrix pass · Lighthouse Accessibility ≥ 90 after fix | 0 High ZAP alerts · 5/5 role access passed · Lighthouse 100/100 on `/requests/new` · 0 axe critical/serious violations | [Passed] **Met** |
+| **EC-1 — Functional & Mutation Quality** | 100% branch coverage (JaCoCo) · 100% MC/DC · >= 90% PIT score · 100% EP/BVA + E2E pass · 0 open Critical/High functional defects | 100% branch on 6 scoped classes (136 unit tests) · 100% MC/DC · **81/82 (99%)** PIT · 120/120 API + **27/27** E2E (M1: 10, M2: 8, M3: 9) · 0 Critical/High functional defects | [Passed] **Met** |
+| **EC-2 — Performance & Reliability** | p95 <= 500 ms (M3 pre-set SLA <= 250 ms) · < 1% unexpected failures · 0 duplicate approval rows after recovery | 4 k6 runs (11,318 reqs, 0.00% fail, p95 <= 19.19 ms) · failure recovery passed with 0 duplicate rows | [Passed] **Met** |
+| **EC-3 — Security & Accessibility** | 0 unverified Critical/High ZAP / Dependency-Check / `npm audit` findings · 100% role-access matrix pass · Lighthouse Accessibility >= 90 after fix | 0 High ZAP alerts · 5/5 role access passed · Lighthouse 100/100 on `/requests/new` · 0 axe critical/serious violations on fixed screen · 2 High `npm audit` findings (triaged dev-only) & Dependency-Check NVD API error open | **Partially Met** |
 
 ---
 
 ### 3.6 Release Recommendation
 
-> **GO FOR RELEASE — Unconditional Release Approval.**
+> **GO FOR RELEASE — With Accepted Known Issues.**
 
 **Rationale:**
 
-- [Passed] **All three Measurable Exit Criteria (EC-1, EC-2, EC-3) are 100% MET.**
-- [Passed] **Functional & Mutation Quality (EC-1):** 100% requirements coverage (16/16), 100% business-logic branch coverage, 100% MC/DC pair coverage, ≥ 90% PIT mutation score, 120/120 API tests passing, 25/25 Playwright E2E tests passing, 0 open Critical or High defects.
-- [Passed] **Performance & Reliability (EC-2):** Sustained k6 load tests demonstrate p95 response time of 19.19 ms (under 250 ms SLA by > 12x) with 0.00% failure rate across 11,318 requests; ACID transactional rollback verified under mid-transaction DB failure with exactly 0 duplicate approval trail rows.
-- [Passed] **Security & Accessibility (EC-3):** 0 High OWASP ZAP alerts, 5/5 role access matrix tests passed, Lighthouse Accessibility score of 100/100 (+25 point improvement after fix), 0 axe-core serious violations.
-- [Accepted] Two Medium-severity endpoint weaknesses (EW-1 pagination clamping and EW-2 blank rejection comment) are formally documented with mitigation and triage recommendations in GitHub issue drafts.
+- [Passed] **Functional & Mutation Quality (EC-1 Met):** 100% requirements coverage (16/16), 100% business-logic & security-rule branch coverage (6 scoped classes, 136 team unit tests), 100% MC/DC pair coverage, **81/82 (99%)** PIT mutation score, 120/120 API tests passing, **27/27** Playwright E2E tests passing (M1 10, M2 8, M3 9).
+- [Passed] **Performance & Reliability (EC-2 Met):** Sustained k6 load tests demonstrate p95 response time of 19.19 ms (under both 500 ms EC-2 target and 250 ms M3 SLA) with 0.00% failure rate across 11,318 requests; ACID transactional rollback verified under mid-transaction DB failure with 0 duplicate approval trail rows.
+- [Accepted] **Security & Accessibility (EC-3 Partially Met):** 0 High OWASP ZAP alerts, 5/5 role access matrix tests passed, Lighthouse Accessibility score of 100/100 on `/requests/new` (+25 point improvement after fix), 0 axe-core serious violations on fixed screen; 2 High `npm audit` findings (dev bundler only, `vite` & `source-map-js`) and Dependency-Check NVD key requirement remain open.
+- [Accepted] **Accepted Known Issues:** EW-1 (Medium), EW-2 / M3 Issue #05 (Medium), GitHub Issue #8 (Minor UX), GitHub Issue #9 (Observation), M3 Issues #02/#03/#04/#06 are formally documented and accepted for release with next-sprint remediation plans.
 
 ---
 

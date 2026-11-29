@@ -33,8 +33,8 @@
 | Member 3 | 24i-0761 | Usability/accessibility, defensive security, performance & recovery | Defect management & RCA | UC5, UC6 (Finance Review) |
 
 ### 1.4 Test Environment & Test Data
-- **Backend:** Java 21, Spring Boot 4.1, PostgreSQL 16 (Docker `postgres:16-alpine` on host port `5433`), Flyway (`V1`, `V2`).
-- **Frontend:** React 19 + Vite + TypeScript served via Spring Boot on `http://localhost:8081` (Docker Compose) or `http://localhost:5173` (dev).
+- **Backend:** Java 21 (M1/CI) / Java 25 (M2 local, per machine), Spring Boot 4.1, PostgreSQL 16 (Docker `postgres:16-alpine` on host port `5433`), Flyway (`V1`, `V2`).
+- **Frontend:** React 19 + Vite + TypeScript served via Spring Boot on `http://localhost:8081` (`application.yml` default; M2 local used `--server.port=8085` due to port conflict) or `http://localhost:5173` (Vite dev).
 - **Seeded Synthetic Accounts (`DataSeeder.java`, password `password123`):**
   - `alice@acme.com` (`EMPLOYEE`, Engineering), `bob@acme.com` (`MANAGER`, Engineering)
   - `carol@acme.com` (`EMPLOYEE`, Sales), `dave@acme.com` (`MANAGER`, Sales)
@@ -42,7 +42,7 @@
 - **Reset Procedure:** `docker compose down -v && docker compose up -d` wipes volumes and re-seeds cleanly.
 - **Generated API Test Data:** `tests/team/api/generated_test_data.json` produced by `generate_test_data.py` from `openapi.yaml`.
 
-### 1.5 Schedule (5-Week Plan)
+### 1.5 Schedule (6-Week Plan)
 | Phase | Planned Work | Owners |
 |---|---|---|
 | Days 1–5 | Repo confirmation, local run, requirements/rules/roles, baseline commit, Google Sheet registration | M1 leads, All |
@@ -62,22 +62,24 @@
 
 ## 2. Three-Point Effort Estimation vs. Actual Effort
 
-Formula: **Expected Effort $E = \frac{O + 4M + P}{6}$** (hours), **Std Dev $SD = \frac{P - O}{6}$**.
+Formula: **Expected Effort E = (O + 4M + P) / 6** (hours), **Std Dev SD = (P - O) / 6**.
 
-| Area / Activity | Owner | Optimistic ($O$) | Most Likely ($M$) | Pessimistic ($P$) | Expected ($E$) | Actual Effort (h) | Variance (Actual − $E$) |
+| Area / Activity | Owner | Optimistic (O) | Most Likely (M) | Pessimistic (P) | Expected (E) | Actual Effort (h) | Variance (Actual - E) |
 |---|---|---|---|---|---|---|---|
-| System & Scope + Baseline | M1 | 4.0 | 6.0 | 10.0 | 6.33 | 6.50 | +0.17 |
-| Static Analysis (SonarQube + CFG) | M1 | 3.0 | 5.0 | 8.0 | 5.17 | 5.50 | +0.33 |
-| White-Box Unit Tests + MC/DC | M1 | 8.0 | 12.0 | 18.0 | 12.33 | 13.00 | +0.67 |
-| PIT Mutation + Custom Mutators + CI | M1 | 6.0 | 9.0 | 14.0 | 9.33 | 10.00 | +0.67 |
-| OpenAPI Spec + EP/BVA Generator + Demo | M2 | 5.0 | 7.0 | 11.0 | 7.33 | 7.00 | −0.33 |
-| API & Integration Tests (pytest) | M2 | 6.0 | 8.0 | 12.0 | 8.33 | 8.00 | −0.33 |
+| System & Scope + Baseline | M1 | 4.0 | 6.0 | 10.0 | 6.33 | 4.00 | -2.33 |
+| Static Analysis (SonarQube + CFG) | M1 | 3.0 | 5.0 | 8.0 | 5.17 | 4.00 | -1.17 |
+| White-Box Unit Tests + MC/DC | M1 | 8.0 | 12.0 | 18.0 | 12.33 | 9.50 | -2.83 |
+| PIT Mutation + Custom Mutators + CI | M1 | 6.0 | 9.0 | 14.0 | 9.33 | 8.50 | -0.83 |
+| OpenAPI Spec + EP/BVA Generator + Demo | M2 | 5.0 | 7.0 | 11.0 | 7.33 | 7.00 | -0.33 |
+| API & Integration Tests (pytest) | M2 | 6.0 | 8.0 | 12.0 | 8.33 | 8.00 | -0.33 |
 | Test Plan, Risk, Monitoring, Completion | M2 | 6.0 | 8.0 | 12.0 | 8.33 | 8.50 | +0.17 |
-| E2E Use Cases (UC1–UC6, 2 each) | All | 9.0 | 12.0 | 18.0 | 12.50 | 14.00 | +1.50 |
-| Usability & Accessibility (LH + axe) | M3 | 5.0 | 7.0 | 11.0 | 7.33 | 4.50 | −2.83 |
-| Security & Performance (ZAP + k6) | M3 | 7.0 | 10.0 | 15.0 | 10.33 | 5.50 | −4.83 |
-| Defect Management & RCA | M3 | 3.0 | 5.0 | 8.0 | 5.17 | 3.00 | −2.17 |
-| **Grand Total (M1 + M2 + M3 Complete)** | **All** | **62.0** | **87.0** | **133.0** | **89.81** | **82.50** | **−7.31 (−8.1%)** |
+| E2E Use Cases (UC1-UC6) | All (M1 6.0, M2 4.5, M3 5.0) | 9.0 | 12.0 | 18.0 | 12.50 | 15.50 | +3.00 |
+| Usability & Accessibility (LH + axe) | M3 | 5.0 | 7.0 | 11.0 | 7.33 | 4.50 | -2.83 |
+| Security & Performance (ZAP + k6) | M3 | 7.0 | 10.0 | 15.0 | 10.33 | 5.50 | -4.83 |
+| Defect Management & RCA | M3 | 3.0 | 5.0 | 8.0 | 5.17 | 3.00 | -2.17 |
+| **Grand Total (M1 32.0 + M2 28.0 + M3 18.0)** | **All** | **62.0** | **89.0** | **137.0** | **92.48** | **78.00** | **-14.48 (-15.7%)** |
+
+*Note: M3 split (4.5 / 5.5 / 3.0 + 5.0 UC5/UC6 = 18.0 h) is as reported by Member 3, pending her confirmation. Grand-total variance (-15.7%) is outside the ±10% GQM target (**NOT MET**) because most areas finished faster than the three-point estimates.*
 
 ---
 
